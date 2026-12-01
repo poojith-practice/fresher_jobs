@@ -1,5 +1,97 @@
 {
-  "updated_at": "2026-12-01T13:43:51Z",
-  "count": 0,
-  "jobs": []
+  "updated_at": "2026-12-01T14:13:54Z",
+  "count": 7,
+  "jobs": [
+    {
+      "title": "Analyst 1",
+      "company": "Narayana Health",
+      "location": "KA, India",
+      "tech_category": "Analyst",
+      "site": "indeed",
+      "date_posted": "2026-12-01",
+      "experience_range": "Not specified",
+      "salary": "Not Disclosed",
+      "required_skills": "SQL, Trino, Presto, Spark SQL, Python, pandas, NumPy",
+      "eligible_passout_years": "",
+      "apply_url": "https://jobs.narayanahealth.org/NH-India/job/Bangalore-Analyst-1-KA-560099/62000844/"
+    },
+    {
+      "title": "Analyst - Data & Insights",
+      "company": "AFFORIS HEALTH TECHNOLOGIES",
+      "location": "KA, India",
+      "tech_category": "Data Analyst",
+      "site": "indeed",
+      "date_posted": "2026-12-01",
+      "experience_range": "Not specified",
+      "salary": "Not Disclosed",
+      "required_skills": "SQL, Python, Pandas, NumPy, Power BI, Tableau, Looker, Metabase, Excel, Google Sheets, scikit-learn, ClickHouse, BigQuery, Redshift, Snowflake",
+      "eligible_passout_years": "",
+      "apply_url": "https://platinumrx.keka.com/careers/jobdetails/98704?source=indeed%20job%20posts"
+    },
+    {
+      "title": "BIU:Business Analyst-WBP",
+      "company": "Axis Bank",
+      "location": "Bengaluru, India",
+      "tech_category": "Business Analyst",
+      "site": "monsterindia",
+      "date_posted": "2026-12-01T02:40:49+00:00",
+      "experience_range": "0-0 Yrs",
+      "salary": "Not Disclosed",
+      "required_skills": "SAS, R, Bigdata, Python, SQL",
+      "eligible_passout_years": "",
+      "apply_url": "https://axisbank.ripplehire.com/candidate/?token=WIXhCuz0XRZ7H0GZCwjJ&source=CAREERSITE#detail/job/788565"
+    },
+    {
+      "title": "Software Developer",
+      "company": "Expicient Software Pvt Ltd",
+      "location": "MH, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-01",
+      "experience_range": "Not specified",
+      "salary": "15000.0 - 45000.0",
+      "required_skills": "Software Development, Code Writing, Testing, Technical Specifications",
+      "eligible_passout_years": "",
+      "apply_url": "https://in.indeed.com/viewjob?jk=acb0002d78c2c923"
+    },
+    {
+      "title": "Software Engineer (Associate)",
+      "company": "Glory Global Solutions",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-01",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "Not Disclosed",
+      "required_skills": "Java, JavaScript, TypeScript, Spring Boot, Angular, REST API, Hibernate, JPA, SQL Server, Oracle, Tomcat, JBoss, WebSphere, JUnit, C#, .Net Core, ASP.Net, Python, Django, Bootstrap",
+      "eligible_passout_years": "",
+      "apply_url": "https://gloryglobal.pinpointhq.com/postings/0c24169c-4083-42ae-9143-97cf017a2189?utm_medium=job_board&utm_source=indeed"
+    },
+    {
+      "title": "Jr. PHP Developer",
+      "company": "Zen Concepts",
+      "location": "Mumbai, Maharashtra, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-01",
+      "experience_range": "Not specified",
+      "salary": "30000.0 - 41000.0",
+      "required_skills": "PHP, OOP, MVC, Laravel, CodeIgniter, Symfony, WordPress, Drupal, MySQL, SQL, HTML, CSS, JavaScript, jQuery, Git, REST APIs",
+      "eligible_passout_years": "",
+      "apply_url": "https://in.indeed.com/viewjob?jk=dc1e3d03154f1c53"
+    },
+    {
+      "title": "AI Learning Experience Developer",
+      "company": "UniAthena",
+      "location": "MH, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-01",
+      "experience_range": "Not specified",
+      "salary": "35000.0 - 41000.0",
+      "required_skills": "HTML, CSS, JavaScript, Three.js, WebGL, Claude, ChatGPT, Cursor",
+      "eligible_passout_years": "",
+      "apply_url": "https://uniathena.keka.com/careers/jobdetails/98654?source=indeed%20job%20posts"
+    }
+  ]
 }
