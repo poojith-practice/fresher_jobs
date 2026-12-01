@@ -8,10 +8,49 @@ on:
   workflow_dispatch:
     inputs:
       lookback_hours:
-        description: "Hours of job history to fetch (default: 24)"
+        description: "Hours of job history to fetch"
+        required: false
+        type: choice
+        options:
+          - "24"
+          - "48"
+          - "72"
+        default: "24"
+      locations:
+        description: "Target cities (comma-separated)"
         required: false
         type: string
-        default: "24"
+        default: "Mumbai, Pune, Hyderabad, Bangalore"
+      roles:
+        description: "Role categories (comma-separated; empty = all default roles)"
+        required: false
+        type: string
+        default: ""
+      keywords:
+        description: "Custom technologies / keywords (comma-separated, e.g. Python, Power BI, React)"
+        required: false
+        type: string
+        default: ""
+      sites:
+        description: "Job portals (comma-separated)"
+        required: false
+        type: string
+        default: "freshersdunia, campusdrive, naukri, indeed, linkedin, monsterindia"
+      results_limit:
+        description: "Max results per query (default: 25)"
+        required: false
+        type: string
+        default: "25"
+      send_alerts:
+        description: "Send Email + WhatsApp alerts to students for new jobs"
+        required: false
+        type: boolean
+        default: true
+      with_interview_docs:
+        description: "Generate Interview Prep PDFs & upload to Google Drive"
+        required: false
+        type: boolean
+        default: true
   repository_dispatch:
 
 permissions:
@@ -125,14 +164,56 @@ jobs:
           PY
 
       - name: Run fresher job scraper pipeline
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          IN_HOURS: ${{ inputs.lookback_hours || github.event.client_payload.lookback_hours || '24' }}
+          IN_LOCATIONS: ${{ inputs.locations || github.event.client_payload.locations || '' }}
+          IN_ROLES: ${{ inputs.roles || github.event.client_payload.roles || '' }}
+          IN_KEYWORDS: ${{ inputs.keywords || github.event.client_payload.keywords || '' }}
+          IN_SITES: ${{ inputs.sites || github.event.client_payload.sites || '' }}
+          IN_LIMIT: ${{ inputs.results_limit || github.event.client_payload.results_limit || '25' }}
+          IN_SEND_ALERTS: ${{ inputs.send_alerts || github.event.client_payload.send_alerts || 'true' }}
+          IN_INTERVIEW_DOCS: ${{ inputs.with_interview_docs || github.event.client_payload.with_interview_docs || 'true' }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python -u main.py --hours "${{ inputs.lookback_hours || '24' }}"
-          elif [ "${{ github.event_name }}" = "repository_dispatch" ]; then
-            python -u main.py --hours "${{ github.event.client_payload.lookback_hours || '24' }}"
-          else
-            python -u main.py --hours 48
-          fi
+          python - << 'PY'
+          import os, subprocess, sys
+
+          event = os.environ.get("EVENT_NAME", "")
+          hours = os.environ.get("IN_HOURS", "24").strip() or "24"
+          if event not in ("workflow_dispatch", "repository_dispatch"):
+              hours = "48"
+
+          cmd = [sys.executable, "-u", "main.py", "--hours", hours]
+
+          limit = os.environ.get("IN_LIMIT", "").strip()
+          if limit.isdigit() and int(limit) > 0:
+              cmd.extend(["--limit", limit])
+
+          locations = [x.strip() for x in os.environ.get("IN_LOCATIONS", "").split(",") if x.strip()]
+          if locations:
+              cmd.extend(["--locations", *locations])
+
+          roles = [x.strip() for x in os.environ.get("IN_ROLES", "").split(",") if x.strip()]
+          if roles:
+              cmd.extend(["--roles", *roles])
+
+          keywords = os.environ.get("IN_KEYWORDS", "").strip()
+          if keywords:
+              cmd.extend(["--keywords", keywords])
+
+          sites = [x.strip().lower() for x in os.environ.get("IN_SITES", "").split(",") if x.strip()]
+          if sites:
+              cmd.extend(["--sites", *sites])
+
+          if os.environ.get("IN_SEND_ALERTS", "true").strip().lower() in ("false", "0", "no"):
+              cmd.append("--skip-alerts")
+
+          if os.environ.get("IN_INTERVIEW_DOCS", "true").strip().lower() in ("false", "0", "no"):
+              cmd.append("--no-interview-docs")
+
+          print("Executing:", " ".join(cmd), flush=True)
+          raise SystemExit(subprocess.call(cmd))
+          PY
 
       # This public repository's schedule can be disabled after 60 days without
       # repository activity. Record each successful run to keep it active.

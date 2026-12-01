@@ -72,7 +72,19 @@ def parse_args():
         "--roles",
         nargs="+",
         default=None,
-        help="Specific role categories to scrape (e.g., --roles 'Data Analytics' 'Web Development & Full Stack')",
+        help="Specific role categories to scrape (e.g., --roles 'Data Analyst' 'Web Developer')",
+    )
+    parser.add_argument(
+        "--keywords",
+        type=str,
+        default="",
+        help="Comma-separated custom technologies/keywords to scrape (e.g., --keywords 'Python, React, Power BI')",
+    )
+    parser.add_argument(
+        "--skip-alerts",
+        action="store_true",
+        default=False,
+        help="Skip Brevo Email and WhatsApp student notifications for this run",
     )
     parser.add_argument(
         "--limit",
@@ -112,9 +124,28 @@ def parse_args():
     return parser.parse_args()
 
 
+def _split_multi_arg(values):
+    """Normalize space-separated and/or comma-separated CLI list arguments."""
+    if not values:
+        return []
+    out = []
+    for item in values:
+        for part in str(item).split(","):
+            cleaned = part.strip()
+            if cleaned and cleaned not in out:
+                out.append(cleaned)
+    return out
+
+
 def main():
     args = parse_args()
-    
+
+    # Normalize list arguments so both space-separated and comma-separated inputs work
+    args.locations = _split_multi_arg(args.locations) or DEFAULT_LOCATIONS
+    args.sites = [s.lower() for s in (_split_multi_arg(args.sites) or TARGET_SITES)]
+    normalized_roles = _split_multi_arg(args.roles)
+    custom_keywords = _split_multi_arg([args.keywords]) if getattr(args, "keywords", "") else []
+
     # Resolve output directory relative to script location if relative path given
     script_dir = os.path.dirname(os.path.abspath(__file__))
     output_dir = args.output_dir if os.path.isabs(args.output_dir) else os.path.join(script_dir, args.output_dir)
@@ -122,13 +153,19 @@ def main():
 
     # Determine role queries to use
     selected_roles = {}
-    if args.roles:
-        for r in args.roles:
+    if normalized_roles or custom_keywords:
+        for r in normalized_roles:
             matched_key = next((k for k in ROLE_QUERIES if k.lower() == r.lower()), None)
             if matched_key:
                 selected_roles[matched_key] = ROLE_QUERIES[matched_key]
             else:
-                selected_roles[r] = [r]
+                selected_roles[r] = [r, f"{r} fresher"]
+        for kw in custom_keywords:
+            matched_key = next((k for k in ROLE_QUERIES if k.lower() == kw.lower()), None)
+            if matched_key:
+                selected_roles[matched_key] = ROLE_QUERIES[matched_key]
+            elif kw not in selected_roles:
+                selected_roles[kw] = [kw, f"{kw} fresher"]
     else:
         selected_roles = ROLE_QUERIES
 
@@ -364,7 +401,9 @@ def main():
             print(f"[!] Interview prep generation encountered an error: {exc}")
 
     # 2c. Send Brevo Dynamic Job Alert Digest (Email + WhatsApp) for genuinely newly added Sheet1 rows
-    if synced is True and newly_synced_jobs and not getattr(args, "diagnostic_only", False):
+    if getattr(args, "skip_alerts", False):
+        print("[*] Brevo Alert skipped (--skip-alerts flag active).")
+    elif synced is True and newly_synced_jobs and not getattr(args, "diagnostic_only", False):
         try:
             from brevo_notifier import send_job_alert_digest, send_whatsapp_job_alert
             brevo_res = send_job_alert_digest(newly_synced_jobs)
