@@ -221,9 +221,50 @@ jobs:
         if: success()
         run: |
           date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/last-successful-run.txt
+          python - << 'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          src = Path("output/fresher_jobs_latest.json")
+          dst = Path(".github/latest_jobs.json")
+          jobs = []
+          if src.exists():
+              try:
+                  raw = json.loads(src.read_text(encoding="utf-8"))
+                  for j in raw:
+                      if not isinstance(j, dict):
+                          continue
+                      min_amt = j.get("min_amount") or ""
+                      max_amt = j.get("max_amount") or ""
+                      salary = f"{min_amt}-{max_amt}".strip("-") if (min_amt or max_amt) else ""
+                      jobs.append({
+                          "title": str(j.get("title") or ""),
+                          "company": str(j.get("company") or ""),
+                          "location": str(j.get("location") or ""),
+                          "tech_category": str(j.get("tech_category") or ""),
+                          "site": str(j.get("site") or ""),
+                          "date_posted": str(j.get("date_posted") or ""),
+                          "experience_range": str(j.get("experience_range") or "Fresher"),
+                          "salary": salary,
+                          "required_skills": str(j.get("required_skills") or ""),
+                          "eligible_passout_years": str(j.get("eligible_passout_years") or ""),
+                          "apply_url": str(j.get("apply_url") or j.get("job_url_direct") or j.get("job_url") or ""),
+                      })
+              except Exception as exc:
+                  print(f"Warning: could not parse {src}: {exc}")
+
+          payload = {
+              "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "count": len(jobs),
+              "jobs": jobs,
+          }
+          dst.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+          print(f"Wrote {len(jobs)} jobs to {dst}")
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/last-successful-run.txt
+          git add .github/last-successful-run.txt .github/latest_jobs.json
           git commit -m "Record successful scraper run"
           git pull --rebase origin main
           git push
