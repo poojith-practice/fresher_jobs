@@ -40,7 +40,7 @@ from config import (
 from scraper import scrape_fresher_jobs
 from hr_enricher import process_hr_enrichment
 from history_store import HistoryStore
-from google_sheets_sync import sync_configured_google_sheet, get_existing_sheet_job_urls
+from google_sheets_sync import sync_configured_google_sheet, get_existing_sheet_job_urls, export_portal_feeds
 from excel_exporter import export_to_excel
 from core.run_status import RunReport, build_report_from_stats, OUTCOME_SUCCESS, OUTCOME_NO_JOBS
 from normalization.canonical_job import deduplicate, to_canonical
@@ -415,7 +415,12 @@ def main():
         print("[*] Brevo Alert skipped (--skip-alerts flag active).")
     elif synced is True and newly_synced_jobs and not getattr(args, "diagnostic_only", False):
         try:
-            from brevo_notifier import send_job_alert_digest, send_whatsapp_job_alert
+            from brevo_notifier import (
+                send_job_alert_digest,
+                send_whatsapp_job_alert,
+                send_hr_outreach_emails,
+                send_hr_whatsapp_outreach,
+            )
             brevo_res = send_job_alert_digest(newly_synced_jobs)
             if brevo_res.get("sent"):
                 print(
@@ -432,17 +437,44 @@ def main():
             if wa_res.get("sent") or wa_res.get("partial"):
                 print(
                     f"[✓] Brevo WhatsApp Alert: Sent {wa_res.get('jobs_count')} job(s) "
-                    f"to {wa_res.get('sent_count')}/{wa_res.get('total_recipients')} student(s)."
+                    f"to {wa_res.get('sent_count')}/{wa_res.get('total_recipients')} recipient(s)."
                 )
             else:
                 print(
                     f"[*] Brevo WhatsApp status: {wa_res.get('reason')} "
                     f"({wa_res.get('errors') or wa_res.get('error') or 'skipped'})"
                 )
+
+            hr_em_res = send_hr_outreach_emails(newly_synced_jobs)
+            if hr_em_res.get("sent") or hr_em_res.get("partial"):
+                print(
+                    f"[✓] HR Email Outreach: Sent to {hr_em_res.get('sent_count')}/{hr_em_res.get('total_targets')} HR contact(s)."
+                )
+            else:
+                print(f"[*] HR Email Outreach status: {hr_em_res.get('reason')}")
+
+            hr_wa_res = send_hr_whatsapp_outreach(newly_synced_jobs)
+            if hr_wa_res.get("sent") or hr_wa_res.get("partial"):
+                print(
+                    f"[✓] HR WhatsApp Outreach: Sent to {hr_wa_res.get('sent_count')}/{hr_wa_res.get('total_targets')} HR contact(s)."
+                )
+            else:
+                print(f"[*] HR WhatsApp Outreach status: {hr_wa_res.get('reason')}")
         except Exception as exc:
             print(f"[!] Brevo alert notification encountered an error: {exc}")
     elif synced is True and not newly_synced_jobs:
         print("[*] Brevo Alert skipped: 0 brand-new jobs added to Google Sheets in this run.")
+
+    # 2d. Export 72-hour Student & HR Portal JSON feeds from Google Sheet1 (with Prep PDF links & HR contacts)
+    if not getattr(args, "diagnostic_only", False):
+        try:
+            new_url_set = {
+                str(j.get("apply_url") or j.get("job_url_direct") or j.get("job_url") or "").strip()
+                for j in newly_synced_jobs
+            }
+            export_portal_feeds(new_urls=new_url_set, max_hours=72)
+        except Exception as exc:
+            print(f"[!] Portal feed export encountered an error: {exc}")
 
     # 2. Save Rejected Jobs Log (for transparency and audit)
     if rejected_jobs:

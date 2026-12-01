@@ -7,6 +7,8 @@ from brevo_notifier import (
     format_jobs_for_whatsapp,
     send_job_alert_digest,
     send_whatsapp_job_alert,
+    send_hr_outreach_emails,
+    send_hr_whatsapp_outreach,
 )
 
 
@@ -188,7 +190,7 @@ def test_send_whatsapp_job_alert_sends_5_jobs_to_active_contacts():
         )
 
     assert res["sent"] is True
-    assert res["sent_count"] == 2
+    assert res["sent_count"] == 3
     assert res["jobs_count"] == 5
     # 1st POST is /contacts/batch (JOB1..JOB5 attribute sync), 2nd POST is /whatsapp/sendMessage
     assert mock_post.call_count == 2
@@ -201,6 +203,72 @@ def test_send_whatsapp_job_alert_sends_5_jobs_to_active_contacts():
     assert "/whatsapp/sendMessage" in wa_call.args[0]
     p1 = wa_call.kwargs["json"]
     assert p1["senderNumber"] == "917703937183"
-    assert p1["contactNumbers"] == ["919000326016", "919833523711"]
+    assert p1["contactNumbers"] == ["919000326016", "919833523711", "919910732501"]
     assert p1["templateId"] == 122
     assert "Role 1 @ Comp 1" in p1["params"]["JOB1"]
+
+
+@patch("brevo_notifier.requests.post")
+def test_send_whatsapp_job_alert_includes_919910732501_copy(mock_post):
+    mock_post.return_value = MagicMock(ok=True, status_code=201, text='{"messageId":"wa-1"}', json=lambda: {"messageId": "wa-1"})
+    jobs = [{"title": "Data Analyst", "company": "Acme", "apply_url": "https://acme.com/1"}]
+    res = send_whatsapp_job_alert(
+        jobs,
+        api_key="xkeysib-test",
+        recipients_override=[{"email": "stu@example.com", "number": "919000326016", "first_name": "Stu"}],
+    )
+    assert res["sent"] is True
+    assert res["sent_count"] == 2
+    wa_call = [c for c in mock_post.call_args_list if "/whatsapp/sendMessage" in c.args[0]][0]
+    nums = wa_call.kwargs["json"]["contactNumbers"]
+    assert "919000326016" in nums
+    assert "919910732501" in nums
+
+
+@patch("brevo_notifier.requests.post")
+def test_send_hr_outreach_emails_sends_and_skips_not_found(mock_post):
+    mock_post.return_value = MagicMock(ok=True, status_code=201, text='{"messageId":"hr-1"}')
+    jobs = [
+        {
+            "title": "Business Analyst",
+            "company": "FinCorp",
+            "site": "linkedin",
+            "hr_name": "Anita Sharma",
+            "hr_email": "anita@fincorp.com",
+        },
+        {
+            "title": "Data Analyst",
+            "company": "NoEmailCorp",
+            "site": "naukri",
+            "hr_name": "not found",
+            "hr_email": "not found",
+        },
+    ]
+    res = send_hr_outreach_emails(jobs, api_key="xkeysib-test")
+    assert res["sent"] is True
+    assert res["sent_count"] == 1
+    assert mock_post.call_count == 1
+    payload = mock_post.call_args.kwargs["json"]
+    assert payload["to"][0]["email"] == "anita@fincorp.com"
+    assert "99107 32501" in payload["htmlContent"]
+    assert "Anita Sharma" in payload["htmlContent"]
+
+
+@patch("brevo_notifier.requests.post")
+def test_send_hr_whatsapp_outreach_skips_missing_and_sends_present(mock_post):
+    mock_post.return_value = MagicMock(ok=True, status_code=201, text='{"messageId":"hr-wa-1"}')
+    res_skip = send_hr_whatsapp_outreach(
+        [{"title": "Dev", "company": "Co", "hr_phone": "not found"}],
+        api_key="xkeysib-test",
+    )
+    assert res_skip["sent"] is False
+    assert res_skip["reason"] == "no_hr_phone_numbers"
+    assert mock_post.call_count == 0
+
+    res_send = send_hr_whatsapp_outreach(
+        [{"title": "Dev", "company": "Co", "site": "naukri", "hr_name": "Rahul", "hr_phone": "+91 9876543210"}],
+        api_key="xkeysib-test",
+    )
+    assert res_send["sent"] is True
+    assert res_send["sent_count"] == 1
+    assert mock_post.call_args.kwargs["json"]["contactNumbers"] == ["919876543210"]

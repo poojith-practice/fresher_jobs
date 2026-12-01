@@ -515,8 +515,19 @@ def sync_to_live_google_sheet(
                 rk = _row_key(inc_row)
                 if rk not in existing_keys and rk not in seen_new:
                     seen_new.add(rk)
+                    hr_extra = {
+                        "hr_name": str(inc_row[13] or "").strip() if len(inc_row) > 13 else "",
+                        "hr_role": str(inc_row[14] or "").strip() if len(inc_row) > 14 else "",
+                        "hr_email": str(inc_row[15] or "").strip() if len(inc_row) > 15 else "",
+                        "hr_phone": str(inc_row[16] or "").strip() if len(inc_row) > 16 else "",
+                        "hr_linkedin": str(inc_row[17] or "").strip() if len(inc_row) > 17 else "",
+                    }
                     if rk in jobs_by_key:
-                        newly_added_out.append(jobs_by_key[rk])
+                        enriched_job = dict(jobs_by_key[rk])
+                        for hk, hv in hr_extra.items():
+                            if hv and hv.lower() != "not found":
+                                enriched_job[hk] = hv
+                        newly_added_out.append(enriched_job)
                     else:
                         newly_added_out.append({
                             "title": inc_row[0],
@@ -525,7 +536,9 @@ def sync_to_live_google_sheet(
                             "min_amount": inc_row[6],
                             "max_amount": inc_row[7],
                             "apply_url": inc_row[8],
+                            "site": inc_row[9] if len(inc_row) > 9 else "",
                             "interview_doc_url": inc_row[12] if len(inc_row) > 12 else "",
+                            **hr_extra,
                         })
         if jobs_rows or any(len(r) == 14 for r in existing_rows):
             ws_jobs.batch_clear([f"A{data_start_row}:R"])
@@ -647,6 +660,179 @@ def sync_configured_google_sheet(
         if ok:
             any_success = True
     return any_success
+
+def _parse_sheet_timestamp(last_updated: str, date_posted: str) -> Optional[datetime]:
+    """Parse Sheet1 Last Updated (Col K) or Date Posted (Col E) into a UTC datetime."""
+    for raw in (last_updated, date_posted):
+        s = str(raw or "").strip()
+        if not s:
+            continue
+        try:
+            iso = s[:-1] + "+00:00" if s.endswith("Z") else s
+            dt = datetime.fromisoformat(iso)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=_IST_TZ)
+            return dt.astimezone(timezone.utc)
+        except ValueError:
+            pass
+        if len(s) == 10 and s[4] == "-" and s[7] == "-":
+            try:
+                d = date.fromisoformat(s)
+                dt = datetime(d.year, d.month, d.day, 23, 59, 59, tzinfo=_IST_TZ)
+                return dt.astimezone(timezone.utc)
+            except ValueError:
+                pass
+    return None
+
+
+def _clean_salary_pair(min_sal: str, max_sal: str) -> str:
+    invalid = {"", "none", "nan", "null", "not disclosed", "not mentioned", "unspecified"}
+    lo = str(min_sal or "").strip()
+    hi = str(max_sal or "").strip()
+    lo_ok = lo.lower() not in invalid
+    hi_ok = hi.lower() not in invalid
+    if lo_ok and hi_ok:
+        return lo if lo == hi else f"{lo} - {hi}"
+    if lo_ok:
+        return lo
+    if hi_ok:
+        return hi
+    return ""
+
+
+def export_portal_feeds(
+    spreadsheet_id: Optional[str] = None,
+    new_urls: Optional[set] = None,
+    max_hours: int = 72,
+    github_dir: Optional[str] = None,
+) -> Dict[str, int]:
+    """
+    Reads Sheet1 from Google Sheets (with up-to-date Prep Links and RocketReach HR details),
+    prunes jobs older than `max_hours` (default 72h), puts newly added jobs at the top,
+    and writes `.github/student_jobs.json` and `.github/latest_jobs.json`.
+    """
+    ids = [spreadsheet_id] if spreadsheet_id else get_configured_spreadsheet_ids()
+    if not ids:
+        return {"student_count": 0, "hr_count": 0}
+
+    cred_path = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE") or CREDENTIALS_FILE
+    if not os.path.isabs(cred_path):
+        cred_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), cred_path)
+    if not os.path.exists(cred_path):
+        return {"student_count": 0, "hr_count": 0}
+
+    try:
+        import gspread
+        from google.oauth2.service_account import Credentials
+
+        scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
+        creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
+        gc = gspread.authorize(creds)
+        sheet = gc.open_by_key(ids[0])
+        ws = _get_jobs_worksheet(sheet)
+        header_row = _find_jobs_header_row(ws) or 3
+        rows = ws.get(f"A{header_row + 1}:R")
+    except Exception as exc:
+        print(f"[!] export_portal_feeds: could not read Sheet1: {exc}")
+        return {"student_count": 0, "hr_count": 0}
+
+    now_utc = datetime.now(timezone.utc)
+    cutoff = now_utc - timedelta(hours=max_hours)
+    new_url_set = {str(u).strip().casefold() for u in (new_urls or set()) if u}
+
+    records: List[Dict[str, Any]] = []
+    for r in rows:
+        if not r or len(r) < 9:
+            continue
+        title = str(r[0] or "").strip()
+        company = str(r[1] or "").strip()
+        location = str(r[2] or "").strip()
+        category = str(r[3] or "").strip()
+        date_posted = str(r[4] or "").strip()
+        exp = str(r[5] or "").strip() or "Fresher"
+        salary = _clean_salary_pair(r[6] if len(r) > 6 else "", r[7] if len(r) > 7 else "")
+        apply_url = str(r[8] or "").strip()
+        site = str(r[9] or "").strip().lower() if len(r) > 9 else ""
+        last_updated = str(r[10] or "").strip() if len(r) > 10 else ""
+        skills = str(r[11] or "").strip() if len(r) > 11 else ""
+        prep_raw = str(r[12] or "").strip() if len(r) > 12 else ""
+        prep_url = prep_raw if prep_raw.startswith("http") else ""
+
+        hr_name = str(r[13] or "").strip() if len(r) > 13 else ""
+        hr_role = str(r[14] or "").strip() if len(r) > 14 else ""
+        hr_email = str(r[15] or "").strip() if len(r) > 15 else ""
+        hr_phone = str(r[16] or "").strip() if len(r) > 16 else ""
+        hr_linkedin = str(r[17] or "").strip() if len(r) > 17 else ""
+
+        if not title or not company or not apply_url.startswith("http"):
+            continue
+
+        ts = _parse_sheet_timestamp(last_updated, date_posted)
+        if ts is None or ts < cutoff:
+            continue
+
+        is_new = apply_url.casefold() in new_url_set
+        records.append({
+            "_ts": ts.timestamp(),
+            "is_new": is_new,
+            "title": title,
+            "company": company,
+            "location": location,
+            "tech_category": category,
+            "site": site,
+            "date_posted": date_posted,
+            "uploaded_at": ts.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "experience_range": exp,
+            "salary": salary,
+            "required_skills": skills,
+            "apply_url": apply_url,
+            "prep_url": prep_url,
+            "hr_name": "" if hr_name.lower() == "not found" else hr_name,
+            "hr_role": "" if hr_role.lower() == "not found" else hr_role,
+            "hr_email": "" if hr_email.lower() == "not found" else hr_email,
+            "hr_phone": "" if hr_phone.lower() == "not found" else hr_phone,
+            "hr_linkedin": "" if hr_linkedin.lower() == "not found" else hr_linkedin,
+        })
+
+    # Newly added jobs first, then newest uploaded_at
+    records.sort(key=lambda x: (1 if x["is_new"] else 0, x["_ts"]), reverse=True)
+
+    base_dir = github_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), ".github")
+    os.makedirs(base_dir, exist_ok=True)
+    updated_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    student_jobs = [
+        {
+            "is_new": rec["is_new"],
+            "title": rec["title"],
+            "company": rec["company"],
+            "location": rec["location"],
+            "tech_category": rec["tech_category"],
+            "site": rec["site"],
+            "date_posted": rec["date_posted"],
+            "uploaded_at": rec["uploaded_at"],
+            "experience_range": rec["experience_range"],
+            "salary": rec["salary"],
+            "apply_url": rec["apply_url"],
+            "prep_url": rec["prep_url"],
+        }
+        for rec in records
+    ]
+
+    hr_jobs = [
+        {k: v for k, v in rec.items() if k != "_ts"}
+        for rec in records
+    ]
+
+    with open(os.path.join(base_dir, "student_jobs.json"), "w", encoding="utf-8") as f:
+        json.dump({"updated_at": updated_iso, "count": len(student_jobs), "jobs": student_jobs}, f, indent=2, ensure_ascii=False)
+
+    with open(os.path.join(base_dir, "latest_jobs.json"), "w", encoding="utf-8") as f:
+        json.dump({"updated_at": updated_iso, "count": len(hr_jobs), "jobs": hr_jobs}, f, indent=2, ensure_ascii=False)
+
+    print(f"[✓] Exported portal feeds: {len(student_jobs)} student jobs (<=72h), {len(hr_jobs)} HR jobs.")
+    return {"student_count": len(student_jobs), "hr_count": len(hr_jobs)}
+
 
 if __name__ == "__main__":
     import argparse
