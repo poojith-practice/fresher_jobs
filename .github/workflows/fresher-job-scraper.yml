@@ -8,13 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       lookback_hours:
-        description: "Hours of job history to fetch"
+        description: "Hours of job history to fetch (default: 24)"
         required: false
-        type: choice
-        options:
-          - "24"
-          - "48"
-          - "72"
+        type: string
         default: "24"
       locations:
         description: "Target cities (comma-separated)"
