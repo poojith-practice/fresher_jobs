@@ -208,9 +208,11 @@ def test_send_whatsapp_job_alert_sends_5_jobs_to_active_contacts():
     assert "Role 1 @ Comp 1" in p1["params"]["JOB1"]
 
 
+@patch("brevo_notifier.requests.put")
 @patch("brevo_notifier.requests.post")
-def test_send_whatsapp_job_alert_includes_919910732501_copy(mock_post):
+def test_send_whatsapp_job_alert_includes_919910732501_copy(mock_post, mock_put):
     mock_post.return_value = MagicMock(ok=True, status_code=201, text='{"messageId":"wa-1"}', json=lambda: {"messageId": "wa-1"})
+    mock_put.return_value = MagicMock(ok=True, status_code=204, text="")
     jobs = [{"title": "Data Analyst", "company": "Acme", "apply_url": "https://acme.com/1"}]
     res = send_whatsapp_job_alert(
         jobs,
@@ -219,6 +221,9 @@ def test_send_whatsapp_job_alert_includes_919910732501_copy(mock_post):
     )
     assert res["sent"] is True
     assert res["sent_count"] == 2
+    assert mock_put.call_count == 1
+    assert "/contacts/919910732501?identifierType=phone_id" in mock_put.call_args.args[0]
+    assert "Data Analyst @ Acme" in mock_put.call_args.kwargs["json"]["attributes"]["JOB1"]
     wa_call = [c for c in mock_post.call_args_list if "/whatsapp/sendMessage" in c.args[0]][0]
     nums = wa_call.kwargs["json"]["contactNumbers"]
     assert "919000326016" in nums

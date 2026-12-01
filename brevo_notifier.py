@@ -449,6 +449,22 @@ def send_whatsapp_job_alert(
             except Exception as exc:
                 logger.warning("[!] Brevo WhatsApp attribute batch update error: %s", exc)
 
+    # Extra copy numbers (e.g. 919910732501) not in the list may have no email here;
+    # update their JOB1..JOB5 attributes directly by phone_id so template #122 renders live jobs.
+    phone_only_numbers = [r["number"] for r in recipients if not r.get("email") and r.get("number")]
+    for p_num in phone_only_numbers:
+        try:
+            p_resp = requests.put(
+                f"{BREVO_BASE_URL}/contacts/{p_num}?identifierType=phone_id",
+                headers=headers,
+                json={"attributes": job_slots},
+                timeout=timeout,
+            )
+            if not p_resp.ok:
+                logger.warning("[!] Brevo WhatsApp phone attribute update failed for %s (%s): %s", p_num, p_resp.status_code, p_resp.text)
+        except Exception as exc:
+            logger.warning("[!] Brevo WhatsApp phone attribute update error for %s: %s", p_num, exc)
+
     endpoint = f"{BREVO_BASE_URL}/whatsapp/sendMessage"
 
     sent_count = 0
