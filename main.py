@@ -419,7 +419,6 @@ def main():
                 send_job_alert_digest,
                 send_whatsapp_job_alert,
                 send_hr_outreach_emails,
-                send_hr_whatsapp_outreach,
             )
             brevo_res = send_job_alert_digest(newly_synced_jobs)
             if brevo_res.get("sent"):
@@ -452,14 +451,6 @@ def main():
                 )
             else:
                 print(f"[*] HR Email Outreach status: {hr_em_res.get('reason')}")
-
-            hr_wa_res = send_hr_whatsapp_outreach(newly_synced_jobs)
-            if hr_wa_res.get("sent") or hr_wa_res.get("partial"):
-                print(
-                    f"[✓] HR WhatsApp Outreach: Sent to {hr_wa_res.get('sent_count')}/{hr_wa_res.get('total_targets')} HR contact(s)."
-                )
-            else:
-                print(f"[*] HR WhatsApp Outreach status: {hr_wa_res.get('reason')}")
         except Exception as exc:
             print(f"[!] Brevo alert notification encountered an error: {exc}")
     elif synced is True and not newly_synced_jobs:

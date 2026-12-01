@@ -260,20 +260,22 @@ def test_send_hr_outreach_emails_sends_and_skips_not_found(mock_post):
 
 
 @patch("brevo_notifier.requests.post")
-def test_send_hr_whatsapp_outreach_skips_missing_and_sends_present(mock_post):
+def test_send_hr_whatsapp_outreach_skips_without_template_and_sends_with_template(mock_post):
     mock_post.return_value = MagicMock(ok=True, status_code=201, text='{"messageId":"hr-wa-1"}')
-    res_skip = send_hr_whatsapp_outreach(
-        [{"title": "Dev", "company": "Co", "hr_phone": "not found"}],
+    res_no_tpl = send_hr_whatsapp_outreach(
+        [{"title": "Dev", "company": "Co", "hr_phone": "+91 9876543210"}],
         api_key="xkeysib-test",
     )
-    assert res_skip["sent"] is False
-    assert res_skip["reason"] == "no_hr_phone_numbers"
+    assert res_no_tpl["sent"] is False
+    assert res_no_tpl["reason"] == "missing_hr_whatsapp_template_id"
     assert mock_post.call_count == 0
 
     res_send = send_hr_whatsapp_outreach(
         [{"title": "Dev", "company": "Co", "site": "naukri", "hr_name": "Rahul", "hr_phone": "+91 9876543210"}],
         api_key="xkeysib-test",
+        template_id=999,
     )
     assert res_send["sent"] is True
     assert res_send["sent_count"] == 1
+    assert mock_post.call_args.kwargs["json"]["templateId"] == 999
     assert mock_post.call_args.kwargs["json"]["contactNumbers"] == ["919876543210"]
