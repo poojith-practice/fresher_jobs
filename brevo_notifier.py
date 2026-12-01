@@ -693,6 +693,8 @@ def send_hr_whatsapp_outreach(
     raw_tid = template_id if template_id is not None else os.getenv("BREVO_HR_WHATSAPP_TEMPLATE_ID", "").strip()
     resolved_template_id = int(raw_tid) if str(raw_tid).isdigit() else None
     if not resolved_template_id:
+        return {"sent": False, "reason": "hr_whatsapp_template_not_configured", "sent_count": 0, "failed_count": 0}
+    if not resolved_template_id:
         return {"sent": False, "reason": "missing_hr_whatsapp_template_id", "sent_count": 0, "failed_count": 0}
 
     targets: List[Dict[str, str]] = []
