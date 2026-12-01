@@ -225,6 +225,17 @@ jobs:
           import json
           from datetime import datetime, timezone
           from pathlib import Path
+          from llm_verifier import clean_skills_text
+
+          def clean_salary(min_v, max_v):
+              ignore = {"", "none", "nan", "n/a", "null", "not mentioned", "not disclosed"}
+              a = str(min_v or "").strip()
+              b = str(max_v or "").strip()
+              a_ok = a.lower() not in ignore
+              b_ok = b.lower() not in ignore
+              if a_ok and b_ok:
+                  return a if a.lower() == b.lower() else f"{a} - {b}"
+              return a if a_ok else (b if b_ok else "Not Disclosed")
 
           src = Path("output/fresher_jobs_latest.json")
           dst = Path(".github/latest_jobs.json")
@@ -235,19 +246,23 @@ jobs:
                   for j in raw:
                       if not isinstance(j, dict):
                           continue
-                      min_amt = j.get("min_amount") or ""
-                      max_amt = j.get("max_amount") or ""
-                      salary = f"{min_amt}-{max_amt}".strip("-") if (min_amt or max_amt) else ""
+                      title = str(j.get("title") or "")
+                      role = str(j.get("tech_category") or j.get("role") or "")
+                      skills = clean_skills_text(
+                          j.get("skills_requirements") or j.get("required_skills") or j.get("skills"),
+                          title=title,
+                          role=role,
+                      )
                       jobs.append({
-                          "title": str(j.get("title") or ""),
+                          "title": title,
                           "company": str(j.get("company") or ""),
                           "location": str(j.get("location") or ""),
-                          "tech_category": str(j.get("tech_category") or ""),
+                          "tech_category": role,
                           "site": str(j.get("site") or ""),
                           "date_posted": str(j.get("date_posted") or ""),
                           "experience_range": str(j.get("experience_range") or "Fresher"),
-                          "salary": salary,
-                          "required_skills": str(j.get("required_skills") or ""),
+                          "salary": clean_salary(j.get("min_amount"), j.get("max_amount")),
+                          "required_skills": skills,
                           "eligible_passout_years": str(j.get("eligible_passout_years") or ""),
                           "apply_url": str(j.get("apply_url") or j.get("job_url_direct") or j.get("job_url") or ""),
                       })

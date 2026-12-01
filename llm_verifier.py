@@ -437,6 +437,31 @@ def extract_fallback_skills(text: str, title: str = "", role: str = "") -> str:
         return "Analytical Problem Solving, Microsoft Excel, Data Validation, Reporting, Process Documentation"
 
 
+def clean_skills_text(raw_skills: Any, title: str = "", role: str = "") -> str:
+    """Ensure skills are concise comma-separated technical skills, never narrative JD prose."""
+    import html as _html
+    text = _html.unescape(str(raw_skills or "")).strip()
+    text = re.sub(r"\s+", " ", text)
+    if not text or text.lower() in {"none", "nan", "n/a", "null", "not mentioned", "not disclosed"}:
+        return extract_fallback_skills("", title=title, role=role)
+
+    low = text.lower()
+    is_narrative = (
+        any(phrase in low for phrase in [
+            "looking for", "requirements:", "qualification:", "to get shortlisted",
+            "eligibility:", "academic", "candidates must", "candidate should", "responsibilities:",
+            "b.e.", "b.tech", "degree", "apply online", "minimum requirements", "education:",
+            "job identification", "good knowledge of", "strong understanding",
+        ])
+        or "📌" in text
+        or (len(text) > 100 and "," not in text[:60])
+        or len(text) > 180
+    )
+    if is_narrative:
+        return extract_fallback_skills(text, title=title, role=role)
+    return text
+
+
 def _as_bool(value: Any, default: bool = False) -> bool:
     """Robustly interpret LLM booleans (true/false, "true"/"false", 1/0)."""
     if isinstance(value, bool):

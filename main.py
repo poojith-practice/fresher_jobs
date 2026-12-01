@@ -233,6 +233,16 @@ def main():
 
     # 2. Save Valid Fresher Jobs to CSV and JSON
     if valid_jobs:
+        from llm_verifier import clean_skills_text
+        for j in valid_jobs:
+            cleaned = clean_skills_text(
+                j.get("skills_requirements") or j.get("required_skills") or j.get("skills"),
+                title=str(j.get("title") or ""),
+                role=str(j.get("tech_category") or j.get("role") or ""),
+            )
+            j["required_skills"] = cleaned
+            j["skills_requirements"] = cleaned
+
         df_valid = pd.DataFrame(valid_jobs)
 
         # Reorder columns for clean reading

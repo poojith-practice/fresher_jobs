@@ -373,3 +373,21 @@ def test_rotating_llm_discovers_all_12_keys_and_round_robins(monkeypatch):
         rotator.invoke("test")
 
     assert used_keys == [f"sk-or-v1-key{i}" for i in range(1, 7)]
+
+
+def test_clean_skills_text_strips_narrative_jd_blocks():
+    from llm_verifier import clean_skills_text
+
+    wipro_narrative = (
+        "Wipro is looking for candidates with strong problem-solving abilities and a solid "
+        "understanding of financial processes to support their global clients. "
+        "📌 Minimum Requirements: Education: B.E./B.Tech, M.E./M.Tech, BCA, MCA, B.Sc"
+    )
+    cleaned_wipro = clean_skills_text(wipro_narrative, title="Associate Analyst", role="Analyst")
+    assert "Minimum Requirements" not in cleaned_wipro
+    assert "B.E./B.Tech" not in cleaned_wipro
+    assert "Financial Analysis" in cleaned_wipro
+
+    # Already-clean skill lists are preserved untouched
+    clean_input = "C, Linux, Object-Oriented Programming, Device Drivers, Data Structures"
+    assert clean_skills_text(clean_input, title="Associate Engineer SW", role="Software Engineer") == clean_input
