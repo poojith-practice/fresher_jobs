@@ -1,7 +1,49 @@
 {
-  "updated_at": "2026-12-02T03:09:22Z",
-  "count": 26,
+  "updated_at": "2026-12-02T07:27:28Z",
+  "count": 28,
   "jobs": [
+    {
+      "is_new": true,
+      "title": "Honeywell Internship 2026 Hiring Intern – Bachelors Software Engineering (5 Openings) |  Pune, Bengaluru | Freshers Eligible Apply Now",
+      "company": "Honeywell Technologies",
+      "location": "Pune & Bengaluru, Karnataka, India",
+      "tech_category": "Software Engineer",
+      "site": "freshersdunia",
+      "date_posted": "2026-12-02",
+      "uploaded_at": "2026-12-02T01:54:33Z",
+      "experience_range": "0 Years (Students / Entry Level)",
+      "salary": "",
+      "apply_url": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/job/161636",
+      "prep_url": "https://drive.google.com/file/d/1cD44ZZg3qI3CoOGvo9UpX5q9IHBPg_vm/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Akamai Off Campus 2026 – Software Engineer | Freshers Eligible | Work From Homr | Freshers Eligible (0-2 Yrs) |",
+      "company": "Akamai Technologies",
+      "location": "India (Remote)",
+      "tech_category": "Web Developer",
+      "site": "freshersdunia",
+      "date_posted": "2026-12-02",
+      "uploaded_at": "2026-12-02T01:54:27Z",
+      "experience_range": "0 to 2 Years (Freshers Eligible)",
+      "salary": "",
+      "apply_url": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4658",
+      "prep_url": "https://drive.google.com/file/d/1agGJxIyHIAPOdtCZoYRQWJ3o2g9_asB6/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Jr. Business Analyst ( Freshers / Exp )",
+      "company": "GetixHealth",
+      "location": "Bengaluru, Karnataka, India",
+      "tech_category": "Business Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-01",
+      "uploaded_at": "2026-12-02T01:54:17Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4496632660",
+      "prep_url": "https://drive.google.com/file/d/1RhSUnGvTWv7iGzOE7CGYBenIw4vWPxnn/view?usp=drivesdk"
+    },
     {
       "is_new": false,
       "title": "Software Engineer (Associate)",
@@ -351,20 +393,6 @@
       "salary": "350000.0 - 400000.0",
       "apply_url": "https://www.naukri.com/job-listings-cyber-security-analyst-bonzer-business-solutions-bbs-bengaluru-delhi-ncr-mumbai-all-areas-0-to-1-years-301126001878",
       "prep_url": "https://drive.google.com/file/d/1zJmSYlHXd6aOseXG7aZyLbRmhKOhgxnU/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Sourcing Analyst - Trainee Engineer",
-      "company": "Ge Healthcare",
-      "location": "Bengaluru, India",
-      "tech_category": "Analyst",
-      "site": "monsterindia",
-      "date_posted": "2026-11-28",
-      "uploaded_at": "2026-11-29T05:51:29Z",
-      "experience_range": "0-1 Yrs",
-      "salary": "",
-      "apply_url": "https://www.linkedin.com/jobs/view/4493218044/",
-      "prep_url": "https://drive.google.com/file/d/1COSUthnPkrqAgQXKdgCGG4D2hH8JuTey/view?usp=drivesdk"
     }
   ]
 }
