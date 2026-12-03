@@ -1,9 +1,89 @@
 {
-  "updated_at": "2026-12-03T07:32:32Z",
-  "count": 39,
+  "updated_at": "2026-12-03T11:27:29Z",
+  "count": 43,
   "jobs": [
     {
       "is_new": true,
+      "title": "Post-Training and Reinforcement Learning Engineer",
+      "company": "Sustainability Economics.ai",
+      "location": "Bengaluru, Karnataka, India",
+      "tech_category": "Software Engineer",
+      "site": "linkedin",
+      "date_posted": "2026-12-03",
+      "uploaded_at": "2026-12-03T05:54:08Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "required_skills": "Python, PyTorch, Hugging Face Transformers, LoRA, Reinforcement Learning, Git, Linux, GPU, DPO, GRPO, PPO, SAC, Gymnasium",
+      "apply_url": "https://www.linkedin.com/jobs/view/4496998554",
+      "prep_url": "https://drive.google.com/file/d/1V_KM0ttaXfSWXT7MWgiKlrBT6QeiSioR/view?usp=drivesdk",
+      "hr_name": "Bencia Ruth",
+      "hr_role": "Human Resources Executive",
+      "hr_email": "bencia@sustainabilityeconomics.com",
+      "hr_phone": "+916369938875",
+      "hr_linkedin": "https://www.linkedin.com/in/bencia-ruth-a20527219"
+    },
+    {
+      "is_new": true,
+      "title": "Python Developer",
+      "company": "TekGenio",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-03",
+      "uploaded_at": "2026-12-03T05:54:00Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "",
+      "required_skills": "Python, SQL, PostgreSQL, MySQL, REST APIs, OOP",
+      "apply_url": "https://www.linkedin.com/jobs/view/4498106753",
+      "prep_url": "https://drive.google.com/file/d/1GrTL1C_BMfd_W1WfBrtGKXD8k1qauCYG/view?usp=drivesdk",
+      "hr_name": "Haritha Kanaparthi",
+      "hr_role": "Human Resources Generalist",
+      "hr_email": "haritha.k@tekgenio.com",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/haritha-kanaparthi-401b35296"
+    },
+    {
+      "is_new": true,
+      "title": "React JS Developer",
+      "company": "AeroAegis",
+      "location": "Bengaluru, Karnataka, India",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-03",
+      "uploaded_at": "2026-12-03T05:53:58Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "required_skills": "React JS, CSS, Python, MySQL, Git, JIRA, Agile Methodologies, React Router, Styled Components, SSR, webpack, babel, Jest, Enzyme",
+      "apply_url": "https://www.linkedin.com/jobs/view/4497138388",
+      "prep_url": "https://drive.google.com/file/d/1iJD5CG_LlVhbhefYNh7CN3HewlVbbGiI/view?usp=drivesdk",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": ""
+    },
+    {
+      "is_new": true,
+      "title": "Engineering Associate I – 2027 Graduates only",
+      "company": "AcunX",
+      "location": "Pune City, Maharashtra, India",
+      "tech_category": "Data Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-03",
+      "uploaded_at": "2026-12-03T05:53:42Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "required_skills": "Full-stack development, APIs, AI, Data Engineering, Predictive Analytics, Distributed Systems, Software Testing, Automation, Databases",
+      "apply_url": "https://www.linkedin.com/jobs/view/4495473496",
+      "prep_url": "https://drive.google.com/file/d/1wyPvahzlQb6kGJD8xRJLuSM5XryRoWqi/view?usp=drivesdk",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": ""
+    },
+    {
+      "is_new": false,
       "title": "Siemens Off Campus 2026 Hiring Trainee | Freshers Apply Now",
       "company": "Siemens Technology and Services Private Limited",
       "location": "Bangalore, Karnataka / Pune, Maharashtra, India",
@@ -23,7 +103,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/priyankakundu19"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Capgemini Off Campus Drive 2026 Hiring Associate Software Engineer | 2021 – 26 Batch | Apply Now",
       "company": "Capgemini Off Campus Drive 2026",
       "location": "Noida, IN (India)",
@@ -43,7 +123,7 @@
       "hr_linkedin": ""
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Engineer-Software Development",
       "company": "Evolute Group",
       "location": "Mumbai Metropolitan Region",
@@ -63,7 +143,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/nandkishor-kadam-18956918"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer- Apprentice",
       "company": "Bank Of America",
       "location": "Hyderabad, India",
@@ -83,7 +163,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/chanul-gupta-972a53101"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Assoc Software Engineer",
       "company": "ACI Worldwide",
       "location": "Bengaluru, India",
@@ -103,7 +183,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/manisha-gupta-980b20142"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Cornerstone OnDemand",
       "location": "MH, India",
@@ -123,7 +203,7 @@
       "hr_linkedin": ""
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Mumbai, Maharashtra, India",
@@ -143,7 +223,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Data Engineer",
       "company": "Procter & Gamble",
       "location": "Mumbai Metropolitan Region",
@@ -163,7 +243,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/manorma-kapoor-77a4a3111"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "AI Engineer",
       "company": "Bharti AXA Life Insurance",
       "location": "Mumbai, Maharashtra, India",
@@ -183,7 +263,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/mohd-abed-hussain-b3949b164"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Bengaluru, Karnataka, India",
@@ -203,7 +283,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "Sense",
       "location": "Bengaluru, Karnataka, India",
@@ -223,7 +303,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/subhashis-dash-0309aa135"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Analyst",
       "company": "RZR",
       "location": "Bengaluru, Karnataka, India",

@@ -1,9 +1,65 @@
 {
-  "updated_at": "2026-12-03T07:32:32Z",
-  "count": 39,
+  "updated_at": "2026-12-03T11:27:29Z",
+  "count": 43,
   "jobs": [
     {
       "is_new": true,
+      "title": "Post-Training and Reinforcement Learning Engineer",
+      "company": "Sustainability Economics.ai",
+      "location": "Bengaluru, Karnataka, India",
+      "tech_category": "Software Engineer",
+      "site": "linkedin",
+      "date_posted": "2026-12-03",
+      "uploaded_at": "2026-12-03T05:54:08Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4496998554",
+      "prep_url": "https://drive.google.com/file/d/1V_KM0ttaXfSWXT7MWgiKlrBT6QeiSioR/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Python Developer",
+      "company": "TekGenio",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-03",
+      "uploaded_at": "2026-12-03T05:54:00Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4498106753",
+      "prep_url": "https://drive.google.com/file/d/1GrTL1C_BMfd_W1WfBrtGKXD8k1qauCYG/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "React JS Developer",
+      "company": "AeroAegis",
+      "location": "Bengaluru, Karnataka, India",
+      "tech_category": "Web Developer",
+      "site": "linkedin",
+      "date_posted": "2026-12-03",
+      "uploaded_at": "2026-12-03T05:53:58Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4497138388",
+      "prep_url": "https://drive.google.com/file/d/1iJD5CG_LlVhbhefYNh7CN3HewlVbbGiI/view?usp=drivesdk"
+    },
+    {
+      "is_new": true,
+      "title": "Engineering Associate I – 2027 Graduates only",
+      "company": "AcunX",
+      "location": "Pune City, Maharashtra, India",
+      "tech_category": "Data Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-03",
+      "uploaded_at": "2026-12-03T05:53:42Z",
+      "experience_range": "0-1 Yrs (Junior / Trainee)",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4495473496",
+      "prep_url": "https://drive.google.com/file/d/1wyPvahzlQb6kGJD8xRJLuSM5XryRoWqi/view?usp=drivesdk"
+    },
+    {
+      "is_new": false,
       "title": "Siemens Off Campus 2026 Hiring Trainee | Freshers Apply Now",
       "company": "Siemens Technology and Services Private Limited",
       "location": "Bangalore, Karnataka / Pune, Maharashtra, India",
@@ -17,7 +73,7 @@
       "prep_url": "https://drive.google.com/file/d/1hU_ObZf0ANntANg7OQmZZlDJN1Njj5qW/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Capgemini Off Campus Drive 2026 Hiring Associate Software Engineer | 2021 – 26 Batch | Apply Now",
       "company": "Capgemini Off Campus Drive 2026",
       "location": "Noida, IN (India)",
@@ -31,7 +87,7 @@
       "prep_url": "https://drive.google.com/file/d/1rStxNHZ0bUpoAtdSxZUhYPN8Ido1IDKI/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Engineer-Software Development",
       "company": "Evolute Group",
       "location": "Mumbai Metropolitan Region",
@@ -45,7 +101,7 @@
       "prep_url": "https://drive.google.com/file/d/1oTpjKLk-lgv7ENOYNuPIHOpeR-wBUe_4/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer- Apprentice",
       "company": "Bank Of America",
       "location": "Hyderabad, India",
@@ -59,7 +115,7 @@
       "prep_url": "https://drive.google.com/file/d/11S8klsxO742xqACE-otna-X2ZbWAKzmM/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Assoc Software Engineer",
       "company": "ACI Worldwide",
       "location": "Bengaluru, India",
@@ -73,7 +129,7 @@
       "prep_url": "https://drive.google.com/file/d/1vLvrnUe5CEkrzBbg3NgYwvb7qHkDxMea/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Cornerstone OnDemand",
       "location": "MH, India",
@@ -87,7 +143,7 @@
       "prep_url": "https://drive.google.com/file/d/1aCSVXLhhMJYKMycZAsT6ytpwAbys2847/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Mumbai, Maharashtra, India",
@@ -101,7 +157,7 @@
       "prep_url": "https://drive.google.com/file/d/1WRY6cd_e2jPTw9tqg9663FtdvgawLjOf/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Data Engineer",
       "company": "Procter & Gamble",
       "location": "Mumbai Metropolitan Region",
@@ -115,7 +171,7 @@
       "prep_url": "https://drive.google.com/file/d/102ZgnKs9MmFx1OkiqNkWkg3qEN8hARwi/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "AI Engineer",
       "company": "Bharti AXA Life Insurance",
       "location": "Mumbai, Maharashtra, India",
@@ -129,7 +185,7 @@
       "prep_url": "https://drive.google.com/file/d/1dRuPRC8eFSEH2aaIO4RkO-7D11HVtm9h/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Bengaluru, Karnataka, India",
@@ -143,7 +199,7 @@
       "prep_url": "https://drive.google.com/file/d/181XZF0Nor3bSr0BVbTp72nBabYXz5TvH/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "Sense",
       "location": "Bengaluru, Karnataka, India",
@@ -157,7 +213,7 @@
       "prep_url": "https://drive.google.com/file/d/11p-gGksAL1w23d2SimqJu2lNKN9YVML-/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Analyst",
       "company": "RZR",
       "location": "Bengaluru, Karnataka, India",
