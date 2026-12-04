@@ -1,9 +1,23 @@
 {
-  "updated_at": "2026-12-04T07:27:36Z",
-  "count": 43,
+  "updated_at": "2026-12-04T11:24:47Z",
+  "count": 42,
   "jobs": [
     {
       "is_new": true,
+      "title": "Associate Data Analyst (New Graduate, Thai Speaking) (Marketing Analytics, Bangkok Based)",
+      "company": "Agoda",
+      "location": "Mumbai Metropolitan Region",
+      "tech_category": "Marketing Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-03",
+      "uploaded_at": "2026-12-04T05:52:28Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "apply_url": "https://www.linkedin.com/jobs/view/4480784016",
+      "prep_url": "https://drive.google.com/file/d/16A8R-UWUvktTkFO8eBopzmjKBqDP8pHs/view?usp=drivesdk"
+    },
+    {
+      "is_new": false,
       "title": "Engineer I - Software test",
       "company": "Thermo Fisher Scientific",
       "location": "Bengaluru",
@@ -17,7 +31,7 @@
       "prep_url": "https://drive.google.com/file/d/13pBEpaOLEtkqUCMTr2da_5z4dlVENCIl/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "Docusign",
       "location": "Bengaluru, Karnataka, India",
@@ -31,7 +45,7 @@
       "prep_url": "https://drive.google.com/file/d/1hICek17MinpGvo4tTEUTJdFTiLW02CgB/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Developer",
       "company": "Shashwath Solution",
       "location": "Pune, India",
@@ -45,7 +59,7 @@
       "prep_url": "https://drive.google.com/file/d/1Yop896Rk21m7dDvfXbIcfG_pNwixW-Hu/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Walk-in || Java Full Stack Developer | Open Drive | Hyderabad",
       "company": "Startahb Technologies",
       "location": "Hyderabad, India",
@@ -59,7 +73,7 @@
       "prep_url": "https://drive.google.com/file/d/1YPDo12zFseOygxT2BukESdnddzM7iIti/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "SQL Developer- Fresher",
       "company": "Infocus Technologies",
       "location": "Mumbai (All Areas), India",
@@ -73,7 +87,7 @@
       "prep_url": "https://drive.google.com/file/d/1RA86j6IDE9urhJd8URziWjzPfCOZw6nU/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Walk-in || Junior React.js Developer",
       "company": "Norvi Infotech Pvt Ltd",
       "location": "Pune(Wakdewadi), India",
@@ -87,7 +101,7 @@
       "prep_url": "https://drive.google.com/file/d/1aQGANFCjiICqXUsbRP8O1OGicD4IERWP/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Business Functional Analyst, Associate",
       "company": "Deutsche Bank",
       "location": "Pune, India",
@@ -101,7 +115,7 @@
       "prep_url": "https://drive.google.com/file/d/1lIaCZ5iGAJ8xBFaUUa4OfAGgWuRu6Yh3/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior Business Analyst",
       "company": "Diamond Headquarters Private Limited",
       "location": "Mumbai, Maharashtra, India",
@@ -115,7 +129,7 @@
       "prep_url": "https://drive.google.com/file/d/1LDz6iRiHclW_p6skXs2rjS4AJBK5j44V/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Jr. Business Analyst ( Freshers / Exp )",
       "company": "Getix Health",
       "location": "Bengaluru, India",
@@ -129,7 +143,7 @@
       "prep_url": "https://drive.google.com/file/d/1mcvGyUl-QXzDTK6w-HFVtWwVaVX30uMC/view?usp=drivesdk"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "DURVAH",
       "location": "Bengaluru, India",
@@ -575,34 +589,6 @@
       "salary": "",
       "apply_url": "https://www.linkedin.com/jobs/view/4496632660",
       "prep_url": "https://drive.google.com/file/d/1RhSUnGvTWv7iGzOE7CGYBenIw4vWPxnn/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "Software Engineer (Associate)",
-      "company": "Glory Global Solutions",
-      "location": "Hyderabad, Telangana, India",
-      "tech_category": "Web Developer",
-      "site": "indeed",
-      "date_posted": "2026-12-01",
-      "uploaded_at": "2026-12-01T08:36:56Z",
-      "experience_range": "0-1 Yrs (Fresher)",
-      "salary": "",
-      "apply_url": "https://gloryglobal.pinpointhq.com/postings/0c24169c-4083-42ae-9143-97cf017a2189?utm_medium=job_board&utm_source=indeed",
-      "prep_url": "https://drive.google.com/file/d/1D0DdAnsobl3kN5IeVi1pKx3ufFBY7SK6/view?usp=drivesdk"
-    },
-    {
-      "is_new": false,
-      "title": "BIU:Business Analyst-WBP",
-      "company": "Axis Bank",
-      "location": "Bengaluru, India",
-      "tech_category": "Business Analyst",
-      "site": "monsterindia",
-      "date_posted": "2026-12-01",
-      "uploaded_at": "2026-12-01T08:36:41Z",
-      "experience_range": "0-0 Yrs",
-      "salary": "",
-      "apply_url": "https://axisbank.ripplehire.com/candidate/?token=WIXhCuz0XRZ7H0GZCwjJ&source=CAREERSITE#detail/job/788565",
-      "prep_url": "https://drive.google.com/file/d/1rn6Nphx05QuJ2BWGNZpbd3pDGVflMTs2/view?usp=drivesdk"
     }
   ]
 }

@@ -1,9 +1,29 @@
 {
-  "updated_at": "2026-12-04T07:27:36Z",
-  "count": 43,
+  "updated_at": "2026-12-04T11:24:47Z",
+  "count": 42,
   "jobs": [
     {
       "is_new": true,
+      "title": "Associate Data Analyst (New Graduate, Thai Speaking) (Marketing Analytics, Bangkok Based)",
+      "company": "Agoda",
+      "location": "Mumbai Metropolitan Region",
+      "tech_category": "Marketing Analyst",
+      "site": "linkedin",
+      "date_posted": "2026-12-03",
+      "uploaded_at": "2026-12-04T05:52:28Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "",
+      "required_skills": "Excel, SAS, R, SPSS, Python, VBA, SQL, Tableau",
+      "apply_url": "https://www.linkedin.com/jobs/view/4480784016",
+      "prep_url": "https://drive.google.com/file/d/16A8R-UWUvktTkFO8eBopzmjKBqDP8pHs/view?usp=drivesdk",
+      "hr_name": "Rohit Saini",
+      "hr_role": "Talent Acquisition Partner",
+      "hr_email": "rohit.saini@agoda.com",
+      "hr_phone": "+914696392644",
+      "hr_linkedin": "https://www.linkedin.com/in/magicianrohit"
+    },
+    {
+      "is_new": false,
       "title": "Engineer I - Software test",
       "company": "Thermo Fisher Scientific",
       "location": "Bengaluru",
@@ -23,7 +43,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/karishma-sinha-6317094"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "Docusign",
       "location": "Bengaluru, Karnataka, India",
@@ -43,7 +63,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/vijay-pawar-28522b93"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Developer",
       "company": "Shashwath Solution",
       "location": "Pune, India",
@@ -63,7 +83,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/megha-r-a97347201"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Walk-in || Java Full Stack Developer | Open Drive | Hyderabad",
       "company": "Startahb Technologies",
       "location": "Hyderabad, India",
@@ -83,7 +103,7 @@
       "hr_linkedin": ""
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "SQL Developer- Fresher",
       "company": "Infocus Technologies",
       "location": "Mumbai (All Areas), India",
@@ -103,7 +123,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-guha-631aa881"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Walk-in || Junior React.js Developer",
       "company": "Norvi Infotech Pvt Ltd",
       "location": "Pune(Wakdewadi), India",
@@ -123,7 +143,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/akshara-bantipawan-945849171"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Business Functional Analyst, Associate",
       "company": "Deutsche Bank",
       "location": "Pune, India",
@@ -143,7 +163,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/sunitha-marigowda"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Junior Business Analyst",
       "company": "Diamond Headquarters Private Limited",
       "location": "Mumbai, Maharashtra, India",
@@ -163,7 +183,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/grishma-p-7844a018a"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Jr. Business Analyst ( Freshers / Exp )",
       "company": "Getix Health",
       "location": "Bengaluru, India",
@@ -183,7 +203,7 @@
       "hr_linkedin": ""
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "DURVAH",
       "location": "Bengaluru, India",
@@ -821,46 +841,6 @@
       "hr_email": "shivani_g@getixhealth.com",
       "hr_phone": "",
       "hr_linkedin": "https://www.linkedin.com/in/shivani-g-606770126"
-    },
-    {
-      "is_new": false,
-      "title": "Software Engineer (Associate)",
-      "company": "Glory Global Solutions",
-      "location": "Hyderabad, Telangana, India",
-      "tech_category": "Web Developer",
-      "site": "indeed",
-      "date_posted": "2026-12-01",
-      "uploaded_at": "2026-12-01T08:36:56Z",
-      "experience_range": "0-1 Yrs (Fresher)",
-      "salary": "",
-      "required_skills": "Java, JavaScript, TypeScript, Spring Boot, Angular, REST API, Hibernate, JPA, SQL Server, Oracle, Tomcat, JBoss, WebSphere, JUnit, C#, .Net Core, ASP.Net, Python, Django, Bootstrap",
-      "apply_url": "https://gloryglobal.pinpointhq.com/postings/0c24169c-4083-42ae-9143-97cf017a2189?utm_medium=job_board&utm_source=indeed",
-      "prep_url": "https://drive.google.com/file/d/1D0DdAnsobl3kN5IeVi1pKx3ufFBY7SK6/view?usp=drivesdk",
-      "hr_name": "Mansi Kulshrestha",
-      "hr_role": "Talent Acquisition Lead",
-      "hr_email": "mansikul25@gmail.com",
-      "hr_phone": "+919990289359",
-      "hr_linkedin": "https://www.linkedin.com/in/mansi-kulshrestha-6a948510"
-    },
-    {
-      "is_new": false,
-      "title": "BIU:Business Analyst-WBP",
-      "company": "Axis Bank",
-      "location": "Bengaluru, India",
-      "tech_category": "Business Analyst",
-      "site": "monsterindia",
-      "date_posted": "2026-12-01",
-      "uploaded_at": "2026-12-01T08:36:41Z",
-      "experience_range": "0-0 Yrs",
-      "salary": "",
-      "required_skills": "SAS, R, Bigdata, Python, SQL",
-      "apply_url": "https://axisbank.ripplehire.com/candidate/?token=WIXhCuz0XRZ7H0GZCwjJ&source=CAREERSITE#detail/job/788565",
-      "prep_url": "https://drive.google.com/file/d/1rn6Nphx05QuJ2BWGNZpbd3pDGVflMTs2/view?usp=drivesdk",
-      "hr_name": "Shivangi Bali",
-      "hr_role": "Talent Acquisition Manager",
-      "hr_email": "shivangibali05@gmail.com",
-      "hr_phone": "+919099014570",
-      "hr_linkedin": "https://www.linkedin.com/in/shivangibali"
     }
   ]
 }
