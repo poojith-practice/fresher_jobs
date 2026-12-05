@@ -527,6 +527,8 @@ def sync_to_live_google_sheet(
                         for hk, hv in hr_extra.items():
                             if hv and hv.lower() != "not found":
                                 enriched_job[hk] = hv
+                        if not enriched_job.get("required_skills") and len(inc_row) > 11 and inc_row[11]:
+                            enriched_job["required_skills"] = str(inc_row[11]).strip()
                         newly_added_out.append(enriched_job)
                     else:
                         newly_added_out.append({
@@ -832,6 +834,79 @@ def export_portal_feeds(
 
     print(f"[✓] Exported portal feeds: {len(student_jobs)} student jobs (<=72h), {len(hr_jobs)} HR jobs.")
     return {"student_count": len(student_jobs), "hr_count": len(hr_jobs)}
+
+
+def get_todays_sheet_jobs(
+    spreadsheet_id: Optional[str] = None,
+    target_date_ist: Optional[date] = None,
+) -> List[Dict[str, Any]]:
+    """
+    Returns all verified jobs in Sheet1 whose Last Updated (Col K) falls on today's IST date.
+    Used by the evening run to send ONE consolidated Student Email Digest (morning + evening jobs).
+    """
+    ids = [spreadsheet_id] if spreadsheet_id else get_configured_spreadsheet_ids()
+    if not ids:
+        return []
+
+    cred_path = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE") or CREDENTIALS_FILE
+    if not os.path.isabs(cred_path):
+        cred_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), cred_path)
+    if not os.path.exists(cred_path):
+        return []
+
+    try:
+        import gspread
+        from google.oauth2.service_account import Credentials
+
+        scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
+        creds = Credentials.from_service_account_file(cred_path, scopes=scopes)
+        gc = gspread.authorize(creds)
+        sheet = gc.open_by_key(ids[0])
+        ws = _get_jobs_worksheet(sheet)
+        header_row = _find_jobs_header_row(ws) or 3
+        rows = ws.get(f"A{header_row + 1}:R")
+    except Exception as exc:
+        print(f"[!] get_todays_sheet_jobs: could not read Sheet1: {exc}")
+        return []
+
+    today_ist = target_date_ist or datetime.now(_IST_TZ).date()
+    todays_jobs: List[Dict[str, Any]] = []
+    seen_urls = set()
+
+    for r in rows:
+        if not r or len(r) < 9:
+            continue
+        title = str(r[0] or "").strip()
+        company = str(r[1] or "").strip()
+        location = str(r[2] or "").strip()
+        apply_url = str(r[8] or "").strip()
+        if not title or not company or not apply_url.startswith("http"):
+            continue
+        last_updated = str(r[10] or "").strip() if len(r) > 10 else ""
+        date_posted = str(r[4] or "").strip()
+        ts_utc = _parse_sheet_timestamp(last_updated, date_posted)
+        if ts_utc is None:
+            continue
+        if ts_utc.astimezone(_IST_TZ).date() != today_ist:
+            continue
+        url_key = apply_url.casefold()
+        if url_key in seen_urls:
+            continue
+        seen_urls.add(url_key)
+        prep_raw = str(r[12] or "").strip() if len(r) > 12 else ""
+        todays_jobs.append({
+            "title": title,
+            "company": company,
+            "location": location,
+            "min_amount": str(r[6] or "").strip() if len(r) > 6 else "",
+            "max_amount": str(r[7] or "").strip() if len(r) > 7 else "",
+            "apply_url": apply_url,
+            "interview_doc_url": prep_raw if prep_raw.startswith("http") else "",
+            "site": str(r[9] or "").strip().lower() if len(r) > 9 else "",
+            "date_posted": date_posted,
+        })
+
+    return todays_jobs
 
 
 if __name__ == "__main__":

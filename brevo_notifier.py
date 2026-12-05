@@ -30,6 +30,9 @@ DEFAULT_WHATSAPP_SENDER = "917703937183"
 DEFAULT_EXTRA_WHATSAPP_LIST_ID = 605
 DEFAULT_EXTRA_WHATSAPP_NUMBERS = ("919000326016", "919910732501")
 DEFAULT_CONTACT_PHONE = "99107 32501"
+DEFAULT_HR_LIST_ID = 606
+DEFAULT_HR_WHATSAPP_TEMPLATE_ID = 124
+DEFAULT_HR_REPLY_TO_EMAIL = "recruitment@quantumlearnings.in"
 
 
 def _is_enabled() -> bool:
@@ -559,44 +562,84 @@ def _is_valid_hr_field(val: Any) -> bool:
 
 def _build_hr_email_bodies(
     hr_name: str,
-    job_title: str,
-    company: str,
-    site: str,
-    contact_phone: str = DEFAULT_CONTACT_PHONE,
+    job_position: str,
+    location: str,
+    skills: str,
 ) -> Dict[str, str]:
     greeting_name = hr_name if _is_valid_hr_field(hr_name) else "Hiring Team"
-    portal_name = site.title() if _is_valid_hr_field(site) else "a job portal"
-    subject = f"Pre-Trained Freshers Available for Your {job_title} Opening at {company}"
+    loc_text = location if _is_valid_hr_field(location) else "India"
+    skills_text = skills if _is_valid_hr_field(skills) else "relevant technical & analytical tools"
+    if len(skills_text) > 140:
+        skills_text = skills_text[:137].rstrip(" ,;") + "..."
+    subject = f"Job-Ready Freshers for Your {job_position} Requirement in {loc_text}"
     text_body = (
-        f"Dear {greeting_name},\n\n"
-        f"Greetings from the Quantum Learnings Placement Team!\n\n"
-        f"We noticed your recent requirement for {job_title} at {company} posted on {portal_name}. "
-        f"At Quantum Learnings, we have a pool of trained, job-ready freshers and recent graduates "
-        f"who closely match this role and are available to join immediately.\n\n"
-        f"We would be delighted to share curated, pre-screened candidate profiles with you at zero hiring cost. "
-        f"Please feel free to reply to this email or reach out to us directly at +91 {contact_phone} for further discussion.\n\n"
-        f"Warm regards,\n"
-        f"Quantum Learnings Placement Team\n"
-        f"Phone / WhatsApp: +91 {contact_phone}\n"
+        f"Hi {greeting_name},\n\n"
+        f"I am from the Placement Team at Quantum Learnings, a NASSCOM FutureSkills Prime partner. "
+        f"For your {job_position} requirement in {loc_text}, we can share job-ready freshers with skills in {skills_text}.\n\n"
+        f"- No hiring cost for your company, and no fee for candidates.\n"
+        f"- We can also upskill them on your company's specific tools and provide domain knowledge, free of charge, before they join.\n"
+        f"- Trained under a CSR initiative of NASSCOM Foundation, part of NASSCOM, the apex body of India's $300+ billion technology industry.\n\n"
+        f"May I share 3 to 5 matching profiles? Just reply to this email.\n\n"
+        f"Regards,\n"
+        f"Placement Team, Quantum Learnings\n"
+        f"recruitment@quantumlearnings.in | www.quantumlearnings.in\n"
     )
     html_body = (
-        f"<div style='font-family:Segoe UI,Arial,sans-serif;color:#1e293b;line-height:1.6;max-width:600px;'>"
-        f"<p>Dear <strong>{greeting_name}</strong>,</p>"
-        f"<p>Greetings from the <strong>Quantum Learnings Placement Team</strong>!</p>"
-        f"<p>We noticed your recent requirement for <strong>{job_title}</strong> at "
-        f"<strong>{company}</strong> posted on <strong>{portal_name}</strong>. "
-        f"At Quantum Learnings, we have a pool of trained, job-ready freshers and recent graduates "
-        f"who closely match your requirements and are available to join immediately.</p>"
-        f"<p>We would be delighted to share curated, pre-screened candidate profiles with you at "
-        f"<strong>zero hiring cost</strong>.</p>"
-        f"<p>Please feel free to reply to this email or reach out to us directly at "
-        f"<strong>+91 {contact_phone}</strong> for further discussion.</p>"
-        f"<p style='margin-top:20px;'>Warm regards,<br/>"
-        f"<strong>Quantum Learnings Placement Team</strong><br/>"
-        f"Phone / WhatsApp: +91 {contact_phone}</p>"
+        f"<div style='font-family:Segoe UI,Arial,sans-serif;color:#1e293b;line-height:1.65;max-width:620px;'>"
+        f"<p>Hi <strong>{greeting_name}</strong>,</p>"
+        f"<p>I am from the Placement Team at <strong>Quantum Learnings</strong>, a NASSCOM FutureSkills Prime partner. "
+        f"For your <strong>{job_position}</strong> requirement in <strong>{loc_text}</strong>, we can share job-ready freshers "
+        f"with skills in <strong>{skills_text}</strong>.</p>"
+        f"<ul style='padding-left:20px;margin:12px 0;'>"
+        f"<li>No hiring cost for your company, and no fee for candidates.</li>"
+        f"<li>We can also upskill them on your company's specific tools and provide domain knowledge, free of charge, before they join.</li>"
+        f"<li>Trained under a CSR initiative of NASSCOM Foundation, part of NASSCOM, the apex body of India's $300+ billion technology industry.</li>"
+        f"</ul>"
+        f"<p>May I share 3 to 5 matching profiles? Just reply to this email.</p>"
+        f"<p style='margin-top:20px;'>Regards,<br/>"
+        f"<strong>Placement Team, Quantum Learnings</strong><br/>"
+        f"<a href='mailto:recruitment@quantumlearnings.in'>recruitment@quantumlearnings.in</a> | "
+        f"<a href='https://www.quantumlearnings.in'>www.quantumlearnings.in</a></p>"
         f"</div>"
     )
-    return {"subject": subject, "text": text_body, "html": html_body, "greeting_name": greeting_name}
+    return {
+        "subject": subject,
+        "text": text_body,
+        "html": html_body,
+        "greeting_name": greeting_name,
+        "location": loc_text,
+        "skills": skills_text,
+    }
+
+
+def _upsert_hr_contact_to_brevo_list(
+    headers: Dict[str, str],
+    hr_list_id: int,
+    hr_email: str,
+    hr_phone_norm: str,
+    attributes: Dict[str, str],
+    timeout: int = 20,
+) -> bool:
+    """Adds or updates an HR contact in the dedicated Brevo HR Contact List (#606)."""
+    merged_attrs = dict(attributes)
+    if hr_phone_norm:
+        merged_attrs["SMS"] = f"+{hr_phone_norm}"
+        merged_attrs["WHATSAPP"] = f"+{hr_phone_norm}"
+    payload: Dict[str, Any] = {
+        "attributes": merged_attrs,
+        "listIds": [hr_list_id],
+        "updateEnabled": True,
+    }
+    if hr_email and "@" in hr_email:
+        payload["email"] = hr_email
+    elif not hr_phone_norm:
+        return False
+    try:
+        resp = requests.post(f"{BREVO_BASE_URL}/contacts", headers=headers, json=payload, timeout=timeout)
+        return resp.ok
+    except Exception as exc:
+        logger.warning("[!] Brevo HR contact upsert error: %s", exc)
+        return False
 
 
 def send_hr_outreach_emails(
@@ -605,12 +648,12 @@ def send_hr_outreach_emails(
     sender_email: Optional[str] = None,
     sender_name: Optional[str] = None,
     template_id: Optional[int] = None,
-    contact_phone: str = DEFAULT_CONTACT_PHONE,
+    hr_list_id: Optional[int] = None,
     timeout: int = 20,
 ) -> Dict[str, Any]:
     """
-    Sends a professional outreach email to each newly scraped job's HR contact (when hr_email is present).
-    Uses BREVO_HR_TEMPLATE_ID if configured; otherwise sends a clean built-in HTML+text email.
+    Sends the NASSCOM FutureSkills Prime HR outreach email to each newly scraped job's HR contact
+    and adds the HR contact to Brevo List #606.
     """
     if not _is_enabled():
         return {"sent": False, "reason": "disabled", "sent_count": 0, "failed_count": 0}
@@ -621,6 +664,7 @@ def send_hr_outreach_emails(
 
     resolved_sender_email = (sender_email or os.getenv("BREVO_SENDER_EMAIL", DEFAULT_SENDER_EMAIL)).strip()
     resolved_sender_name = (sender_name or os.getenv("BREVO_SENDER_NAME", DEFAULT_SENDER_NAME)).strip()
+    resolved_hr_list_id = int(hr_list_id or os.getenv("BREVO_HR_LIST_ID", str(DEFAULT_HR_LIST_ID)))
     raw_tid = template_id if template_id is not None else os.getenv("BREVO_HR_TEMPLATE_ID", "").strip()
     resolved_template_id = int(raw_tid) if str(raw_tid).isdigit() else None
 
@@ -637,9 +681,11 @@ def send_hr_outreach_emails(
         targets.append({
             "hr_email": hr_email,
             "hr_name": str(j.get("hr_name") or "").strip(),
-            "job_title": " ".join(str(j.get("title") or j.get("job_title") or "Fresher").split()),
+            "hr_phone": _normalize_whatsapp_number(j.get("hr_phone") or ""),
+            "job_position": " ".join(str(j.get("title") or j.get("job_title") or "Fresher").split()),
             "company": " ".join(str(j.get("company") or "your organization").split()),
-            "site": str(j.get("site") or j.get("source") or "Job Portal").strip(),
+            "location": " ".join(str(j.get("location") or "India").split()),
+            "skills": " ".join(str(j.get("required_skills") or j.get("skills_requirements") or j.get("tech_category") or "").split()),
         })
 
     if not targets:
@@ -654,28 +700,44 @@ def send_hr_outreach_emails(
     for t in targets:
         bodies = _build_hr_email_bodies(
             hr_name=t["hr_name"],
-            job_title=t["job_title"],
-            company=t["company"],
-            site=t["site"],
-            contact_phone=contact_phone,
+            job_position=t["job_position"],
+            location=t["location"],
+            skills=t["skills"],
+        )
+        _upsert_hr_contact_to_brevo_list(
+            headers=headers,
+            hr_list_id=resolved_hr_list_id,
+            hr_email=t["hr_email"],
+            hr_phone_norm=t["hr_phone"],
+            attributes={
+                "FIRSTNAME": bodies["greeting_name"],
+                "COMPANY_NAME": t["company"],
+                "JOBROLE": t["job_position"],
+                "COMPANY_LOCATION": bodies["location"],
+                "SKILLS": bodies["skills"],
+            },
+            timeout=timeout,
         )
         to_entry = {"email": t["hr_email"], "name": bodies["greeting_name"]}
+        reply_to = {"email": DEFAULT_HR_REPLY_TO_EMAIL, "name": "Placement Team, Quantum Learnings"}
         if resolved_template_id:
             payload: Dict[str, Any] = {
                 "sender": {"name": resolved_sender_name, "email": resolved_sender_email},
+                "replyTo": reply_to,
                 "to": [to_entry],
                 "templateId": resolved_template_id,
                 "params": {
                     "hr_name": bodies["greeting_name"],
-                    "job_title": t["job_title"],
+                    "job_position": t["job_position"],
+                    "location": bodies["location"],
+                    "skills": bodies["skills"],
                     "company": t["company"],
-                    "site": t["site"],
-                    "contact_number": contact_phone,
                 },
             }
         else:
             payload = {
                 "sender": {"name": resolved_sender_name, "email": resolved_sender_email},
+                "replyTo": reply_to,
                 "to": [to_entry],
                 "subject": bodies["subject"],
                 "htmlContent": bodies["html"],
@@ -708,12 +770,13 @@ def send_hr_whatsapp_outreach(
     api_key: Optional[str] = None,
     sender_number: Optional[str] = None,
     template_id: Optional[int] = None,
-    contact_phone: str = DEFAULT_CONTACT_PHONE,
+    hr_list_id: Optional[int] = None,
     timeout: int = 20,
 ) -> Dict[str, Any]:
     """
-    Sends WhatsApp outreach to HR contacts that have a valid phone number from RocketReach.
-    Cleanly skips if no valid HR phone numbers are present.
+    Sends WhatsApp outreach to HR contacts that have a valid phone number from RocketReach,
+    mapping FIRSTNAME, JOBROLE, COMPANY_LOCATION, SKILLS for Brevo template #124 (`hr_contacts`)
+    and adding every HR number to Brevo HR List #606.
     """
     if not _is_whatsapp_enabled():
         return {"sent": False, "reason": "disabled", "sent_count": 0, "failed_count": 0}
@@ -725,10 +788,9 @@ def send_hr_whatsapp_outreach(
     resolved_sender = _normalize_whatsapp_number(
         sender_number or os.getenv("BREVO_WHATSAPP_SENDER", DEFAULT_WHATSAPP_SENDER)
     ) or DEFAULT_WHATSAPP_SENDER
-    raw_tid = template_id if template_id is not None else os.getenv("BREVO_HR_WHATSAPP_TEMPLATE_ID", "").strip()
+    resolved_hr_list_id = int(hr_list_id or os.getenv("BREVO_HR_LIST_ID", str(DEFAULT_HR_LIST_ID)))
+    raw_tid = template_id if template_id is not None else os.getenv("BREVO_HR_WHATSAPP_TEMPLATE_ID", str(DEFAULT_HR_WHATSAPP_TEMPLATE_ID)).strip()
     resolved_template_id = int(raw_tid) if str(raw_tid).isdigit() else None
-    if not resolved_template_id:
-        return {"sent": False, "reason": "missing_hr_whatsapp_template_id", "sent_count": 0, "failed_count": 0}
     if not resolved_template_id:
         return {"sent": False, "reason": "missing_hr_whatsapp_template_id", "sent_count": 0, "failed_count": 0}
 
@@ -743,12 +805,17 @@ def send_hr_whatsapp_outreach(
             continue
         seen_nums.add(num)
         hr_name = str(j.get("hr_name") or "").strip()
+        skills_raw = " ".join(str(j.get("required_skills") or j.get("skills_requirements") or j.get("tech_category") or "software & analytics").split())
+        if len(skills_raw) > 90:
+            skills_raw = skills_raw[:87].rstrip(" ,;") + "..."
         targets.append({
             "number": num,
+            "hr_email": str(j.get("hr_email") or "").strip(),
             "hr_name": hr_name if _is_valid_hr_field(hr_name) else "Hiring Team",
-            "job_title": " ".join(str(j.get("title") or j.get("job_title") or "Fresher").split()),
+            "job_role": " ".join(str(j.get("title") or j.get("job_title") or "Fresher").split()),
             "company": " ".join(str(j.get("company") or "your organization").split()),
-            "site": str(j.get("site") or j.get("source") or "Job Portal").strip(),
+            "location": " ".join(str(j.get("location") or "India").split()),
+            "skills": skills_raw,
         })
 
     if not targets:
@@ -761,31 +828,32 @@ def send_hr_whatsapp_outreach(
     errors: List[str] = []
 
     for t in targets:
-        if resolved_template_id:
-            payload: Dict[str, Any] = {
-                "senderNumber": resolved_sender,
-                "contactNumbers": [t["number"]],
-                "templateId": resolved_template_id,
-                "params": {
-                    "hr_name": t["hr_name"],
-                    "job_title": t["job_title"],
-                    "company": t["company"],
-                    "site": t["site"],
-                    "contact_number": contact_phone,
-                },
-            }
-        else:
-            msg_text = (
-                f"Hello {t['hr_name']}, greetings from the Quantum Learnings Placement Team! "
-                f"We noticed your {t['job_title']} opening at {t['company']} posted on {t['site']}. "
-                f"We have trained, job-ready freshers who match your requirement. "
-                f"Please reach out to +91 {contact_phone} for further discussion."
-            )
-            payload = {
-                "senderNumber": resolved_sender,
-                "contactNumbers": [t["number"]],
-                "text": msg_text,
-            }
+        attrs = {
+            "FIRSTNAME": t["hr_name"],
+            "JOBROLE": t["job_role"],
+            "COMPANY_LOCATION": t["location"],
+            "SKILLS": t["skills"],
+            "COMPANY_NAME": t["company"],
+        }
+        _upsert_hr_contact_to_brevo_list(
+            headers=headers,
+            hr_list_id=resolved_hr_list_id,
+            hr_email=t["hr_email"] if _is_valid_hr_field(t["hr_email"]) and "@" in t["hr_email"] else "",
+            hr_phone_norm=t["number"],
+            attributes=attrs,
+            timeout=timeout,
+        )
+        payload: Dict[str, Any] = {
+            "senderNumber": resolved_sender,
+            "contactNumbers": [t["number"]],
+            "templateId": resolved_template_id,
+            "params": {
+                "FIRSTNAME": t["hr_name"],
+                "JOBROLE": t["job_role"],
+                "COMPANY_LOCATION": t["location"],
+                "SKILLS": t["skills"],
+            },
+        }
         try:
             resp = requests.post(endpoint, headers=headers, json=payload, timeout=timeout)
             if resp.ok:

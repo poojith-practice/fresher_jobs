@@ -239,6 +239,8 @@ def test_send_hr_outreach_emails_sends_and_skips_not_found(mock_post):
         {
             "title": "Business Analyst",
             "company": "FinCorp",
+            "location": "Pune",
+            "required_skills": "SQL, Excel, Power BI",
             "site": "linkedin",
             "hr_name": "Anita Sharma",
             "hr_email": "anita@fincorp.com",
@@ -254,33 +256,60 @@ def test_send_hr_outreach_emails_sends_and_skips_not_found(mock_post):
     res = send_hr_outreach_emails(jobs, api_key="xkeysib-test")
     assert res["sent"] is True
     assert res["sent_count"] == 1
-    assert mock_post.call_count == 1
-    payload = mock_post.call_args.kwargs["json"]
+    # Call 1: upsert HR contact to List #606, Call 2: /smtp/email
+    assert mock_post.call_count == 2
+    list_call = mock_post.call_args_list[0]
+    assert "/contacts" in list_call.args[0]
+    assert list_call.kwargs["json"]["listIds"] == [606]
+    email_call = mock_post.call_args_list[1]
+    payload = email_call.kwargs["json"]
     assert payload["to"][0]["email"] == "anita@fincorp.com"
-    assert "99107 32501" in payload["htmlContent"]
+    assert "NASSCOM FutureSkills Prime" in payload["htmlContent"]
+    assert "Business Analyst" in payload["htmlContent"]
+    assert "Pune" in payload["htmlContent"]
+    assert "SQL, Excel, Power BI" in payload["htmlContent"]
     assert "Anita Sharma" in payload["htmlContent"]
+    assert payload["replyTo"]["email"] == "recruitment@quantumlearnings.in"
 
 
 @patch("brevo_notifier.requests.post")
-def test_send_hr_whatsapp_outreach_skips_without_template_and_sends_with_template(mock_post):
+def test_send_hr_whatsapp_outreach_maps_template_124_and_list_606(mock_post):
     mock_post.return_value = MagicMock(ok=True, status_code=201, text='{"messageId":"hr-wa-1"}')
-    res_no_tpl = send_hr_whatsapp_outreach(
-        [{"title": "Dev", "company": "Co", "hr_phone": "+91 9876543210"}],
+    res_skip = send_hr_whatsapp_outreach(
+        [{"title": "Dev", "company": "Co", "hr_phone": "not found"}],
         api_key="xkeysib-test",
     )
-    assert res_no_tpl["sent"] is False
-    assert res_no_tpl["reason"] == "missing_hr_whatsapp_template_id"
+    assert res_skip["sent"] is False
+    assert res_skip["reason"] == "no_hr_phone_numbers"
     assert mock_post.call_count == 0
 
     res_send = send_hr_whatsapp_outreach(
-        [{"title": "Dev", "company": "Co", "site": "naukri", "hr_name": "Rahul", "hr_phone": "+91 9876543210"}],
+        [{
+            "title": "Software Engineer",
+            "company": "Co",
+            "location": "Hyderabad",
+            "required_skills": "Python, Django",
+            "site": "naukri",
+            "hr_name": "Rahul",
+            "hr_phone": "+91 9876543210",
+        }],
         api_key="xkeysib-test",
-        template_id=999,
     )
     assert res_send["sent"] is True
     assert res_send["sent_count"] == 1
-    assert mock_post.call_args.kwargs["json"]["templateId"] == 999
-    assert mock_post.call_args.kwargs["json"]["contactNumbers"] == ["919876543210"]
+    assert mock_post.call_count == 2
+    list_call = mock_post.call_args_list[0]
+    assert list_call.kwargs["json"]["listIds"] == [606]
+    assert list_call.kwargs["json"]["attributes"]["WHATSAPP"] == "+919876543210"
+    wa_call = mock_post.call_args_list[1]
+    assert wa_call.kwargs["json"]["templateId"] == 124
+    assert wa_call.kwargs["json"]["contactNumbers"] == ["919876543210"]
+    assert wa_call.kwargs["json"]["params"] == {
+        "FIRSTNAME": "Rahul",
+        "JOBROLE": "Software Engineer",
+        "COMPANY_LOCATION": "Hyderabad",
+        "SKILLS": "Python, Django",
+    }
 
 
 @patch("brevo_notifier.requests.post")
