@@ -341,8 +341,9 @@ SYSTEM_GATEKEEPER_PROMPT = """You are a strict technical job gatekeeper for fres
 Evaluate the job title and description on TWO strict conditions:
 
 1. FRESHER ELIGIBLE (0-1 years):
-- True if the job is for freshers, 0-1 years exp, entry-level, fresh graduates, or requires no prior professional work.
+- True ONLY if the job is genuinely open to freshers, 0-1 years experience, entry-level, new graduates, or trainees with no prior full-time industry experience required (academic projects, coursework, "knowledge of Python/SQL", or "internship is a plus" are fine).
 - False if it requires >1 year experience, specialist tool mastery (e.g. 3+ yrs SAP, Salesforce, Oracle), senior scope, or previous full-time industry experience.
+- False if the JD contains IMPLICIT / UNQUANTIFIED prior-experience caveats even without stating a year count — e.g. "relevant experience in...", "proven/prior/diverse experience", "mix of experience across roles", "experience favored/preferred", "technical expertise", "in-depth understanding", "deploying/owning production systems", or corporate mid-level titles (e.g. "Level 3", "Level 4", "SDE II") paired with experience expectations.
 
 2. LEGITIMATE SOFTWARE / TECH ROLE:
 - True ONLY if the role is in Software Engineering, Web/Full-stack Development, Data Analytics, BI, Machine Learning, or IT/Technical Business Analyst.

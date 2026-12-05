@@ -26,7 +26,8 @@ DEFAULT_NOTE = "Ensure your resume is updated before applying."
 DEFAULT_BATCH_SIZE = 50
 DEFAULT_WHATSAPP_TEMPLATE_ID = 122
 DEFAULT_WHATSAPP_SENDER = "917703937183"
-DEFAULT_EXTRA_WHATSAPP_NUMBERS = ("919910732501",)
+DEFAULT_EXTRA_WHATSAPP_LIST_ID = 605
+DEFAULT_EXTRA_WHATSAPP_NUMBERS = ("919000326016", "919910732501")
 DEFAULT_CONTACT_PHONE = "99107 32501"
 
 
@@ -415,9 +416,22 @@ def send_whatsapp_job_alert(
             "jobs_count": min(5, len(valid_jobs)),
         }
 
-    # Always include configured extra copy numbers (e.g., placement team 919910732501)
-    extra_raw = os.getenv("BREVO_EXTRA_WHATSAPP_NUMBERS", ",".join(DEFAULT_EXTRA_WHATSAPP_NUMBERS))
+    # Always include contacts from the Placement Copy List (#605) and configured extra numbers
     existing_nums = {r.get("number") for r in recipients if r.get("number")}
+    if recipients_override is None:
+        raw_extra_list = os.getenv("BREVO_EXTRA_WHATSAPP_LIST_ID", str(DEFAULT_EXTRA_WHATSAPP_LIST_ID)).strip()
+        if raw_extra_list.isdigit() and int(raw_extra_list) != resolved_list_id:
+            try:
+                extra_contacts = fetch_list_whatsapp_recipients(key, int(raw_extra_list), timeout=timeout)
+                for ec in extra_contacts:
+                    num = ec.get("number")
+                    if num and num not in existing_nums:
+                        existing_nums.add(num)
+                        recipients.append(ec)
+            except Exception as exc:
+                logger.warning("[!] Could not fetch extra WhatsApp list #%s: %s", raw_extra_list, exc)
+
+    extra_raw = os.getenv("BREVO_EXTRA_WHATSAPP_NUMBERS", ",".join(DEFAULT_EXTRA_WHATSAPP_NUMBERS))
     for raw_num in extra_raw.split(","):
         norm = _normalize_whatsapp_number(raw_num)
         if norm and norm not in existing_nums:
