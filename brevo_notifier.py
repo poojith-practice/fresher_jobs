@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import logging
 import os
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
 import requests
@@ -261,6 +262,14 @@ def _is_whatsapp_enabled() -> bool:
     return val not in {"0", "false", "no", "off"}
 
 
+_IST_TZ = timezone(timedelta(hours=5, minutes=30))
+
+
+def _is_evening_ist() -> bool:
+    """Returns True at or after 15:00 IST (3:00 PM IST) to skip the evening WhatsApp broadcast."""
+    return datetime.now(_IST_TZ).hour >= 15
+
+
 def _normalize_whatsapp_number(raw: Any) -> str:
     digits = "".join(ch for ch in str(raw or "") if ch.isdigit())
     if len(digits) == 10:
@@ -363,15 +372,27 @@ def send_whatsapp_job_alert(
     template_id: Optional[int] = None,
     sender_number: Optional[str] = None,
     recipients_override: Optional[List[Dict[str, str]]] = None,
+    allow_evening: Optional[bool] = None,
     timeout: int = 20,
 ) -> Dict[str, Any]:
     """
     Sends a WhatsApp job alert (top 5 jobs) using Brevo template #122 (`imp_job_info3`)
     to all active WhatsApp contacts in the configured Brevo list.
+    Automatically skips evening runs (>= 15:00 IST) unless `allow_evening=True` or
+    `BREVO_WHATSAPP_ALLOW_EVENING=true` is set.
     """
     if not _is_whatsapp_enabled():
         logger.info("[*] Brevo WhatsApp notifications disabled via BREVO_WHATSAPP_ENABLED.")
         return {"sent": False, "reason": "disabled", "sent_count": 0, "failed_count": 0, "jobs_count": 0}
+
+    resolved_allow_evening = (
+        allow_evening
+        if allow_evening is not None
+        else os.getenv("BREVO_WHATSAPP_ALLOW_EVENING", "false").strip().lower() in {"1", "true", "yes", "on"}
+    )
+    if not resolved_allow_evening and _is_evening_ist():
+        logger.info("[*] Brevo WhatsApp skipped: evening window (>= 15:00 IST) disabled to avoid Meta [131049] cap.")
+        return {"sent": False, "reason": "evening_send_skipped", "sent_count": 0, "failed_count": 0, "jobs_count": 0}
 
     key = (api_key or _get_api_key()).strip()
     if not key:

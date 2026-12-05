@@ -187,6 +187,7 @@ def test_send_whatsapp_job_alert_sends_5_jobs_to_active_contacts():
             list_id=477,
             template_id=122,
             sender_number="917703937183",
+            allow_evening=True,
         )
 
     assert res["sent"] is True
@@ -218,6 +219,7 @@ def test_send_whatsapp_job_alert_includes_919910732501_copy(mock_post, mock_put)
         jobs,
         api_key="xkeysib-test",
         recipients_override=[{"email": "stu@example.com", "number": "919000326016", "first_name": "Stu"}],
+        allow_evening=True,
     )
     assert res["sent"] is True
     assert res["sent_count"] == 2
@@ -279,3 +281,17 @@ def test_send_hr_whatsapp_outreach_skips_without_template_and_sends_with_templat
     assert res_send["sent_count"] == 1
     assert mock_post.call_args.kwargs["json"]["templateId"] == 999
     assert mock_post.call_args.kwargs["json"]["contactNumbers"] == ["919876543210"]
+
+
+@patch("brevo_notifier.requests.post")
+@patch("brevo_notifier._is_evening_ist", return_value=True)
+def test_send_whatsapp_job_alert_skips_evening_ist(_mock_evening, mock_post):
+    jobs = [{"title": "Data Analyst", "company": "Acme", "apply_url": "https://acme.com/1"}]
+    res = send_whatsapp_job_alert(
+        jobs,
+        api_key="xkeysib-test",
+        recipients_override=[{"email": "stu@example.com", "number": "919000326016", "first_name": "Stu"}],
+    )
+    assert res["sent"] is False
+    assert res["reason"] == "evening_send_skipped"
+    assert mock_post.call_count == 0
