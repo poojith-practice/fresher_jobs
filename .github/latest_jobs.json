@@ -1,9 +1,89 @@
 {
-  "updated_at": "2026-12-05T07:27:55Z",
-  "count": 41,
+  "updated_at": "2026-12-05T11:25:30Z",
+  "count": 45,
   "jobs": [
     {
       "is_new": true,
+      "title": "Data Analyst Fresher , Data Analytics",
+      "company": "Nova Technologies",
+      "location": "Hyderabad, Bengaluru, Delhi / NCR, India",
+      "tech_category": "Data Analyst",
+      "site": "naukri",
+      "date_posted": "2026-12-05",
+      "uploaded_at": "2026-12-05T05:51:58Z",
+      "experience_range": "0-1 Yrs",
+      "salary": "475000.0 - 650000.0",
+      "required_skills": "Excel, SQL, Python, Power BI, Tableau, Data Analysis, Data Visualization, Statistical Analysis",
+      "apply_url": "https://www.naukri.com/job-listings-data-analyst-fresher-data-analytics-nova-technologies-hyderabad-bengaluru-delhi-ncr-0-to-1-years-191026019491",
+      "prep_url": "https://drive.google.com/file/d/1F_UmBHDIa6h2NUVgpYqS1tUsDXWGRer3/view?usp=drivesdk",
+      "hr_name": "Aniket Rabari",
+      "hr_role": "Talent Acquisition Specialist",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/aniket-rabari-010393419"
+    },
+    {
+      "is_new": true,
+      "title": "Front-End Developer(HTML, CSS, JavaScript, PHP & WordPress)",
+      "company": "V&V Technologies",
+      "location": "Hyderabad, Telangana, India",
+      "tech_category": "Web Developer",
+      "site": "indeed",
+      "date_posted": "2026-12-05",
+      "uploaded_at": "2026-12-05T05:51:57Z",
+      "experience_range": "0-1 Yrs (Fresher)",
+      "salary": "120000.0 - 240000.0",
+      "required_skills": "HTML, CSS, JavaScript, PHP, MySQL, WordPress",
+      "apply_url": "https://in.indeed.com/viewjob?jk=b7ddeff0307a7c4a",
+      "prep_url": "https://drive.google.com/file/d/1pN4hNuJG3W4Dz2vpka0Qk4FhmKKq8V-S/view?usp=drivesdk",
+      "hr_name": "",
+      "hr_role": "",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": ""
+    },
+    {
+      "is_new": true,
+      "title": "Software Developer For only 2027 pass out",
+      "company": "DSK Software Solutions",
+      "location": "Hyderabad, India",
+      "tech_category": "Software Engineer",
+      "site": "naukri",
+      "date_posted": "2026-12-05",
+      "uploaded_at": "2026-12-05T05:51:56Z",
+      "experience_range": "0 Yrs",
+      "salary": "400000.0 - 500000.0",
+      "required_skills": "Java, Python, HTML, CSS, JavaScript, React.js, Angular, SQL, OOP, SDLC",
+      "apply_url": "https://www.naukri.com/job-listings-software-developer-for-only-2027-pass-out-dsk-software-solutions-hyderabad-0-to-0-years-051226014266",
+      "prep_url": "https://drive.google.com/file/d/1ig0TB_z-ZFdiKMgpygRFfsb2Lwn9qmBG/view?usp=drivesdk",
+      "hr_name": "Ami Patel",
+      "hr_role": "Talent Acquisition Manager",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/ami-dave-patel-19a2a338"
+    },
+    {
+      "is_new": true,
+      "title": "Solution Consultant",
+      "company": "OMP",
+      "location": "Mumbai Metropolitan Region",
+      "tech_category": "Software Engineer",
+      "site": "linkedin",
+      "date_posted": "2026-12-04",
+      "uploaded_at": "2026-12-05T05:51:54Z",
+      "experience_range": "0-1 Yrs (Entry-Level Inferred)",
+      "salary": "",
+      "required_skills": "VBA, SQL",
+      "apply_url": "https://www.linkedin.com/jobs/view/4498552746",
+      "prep_url": "https://drive.google.com/file/d/1SbzYxp8ew0LbkkkUeYOBxaj5vsXK3nRW/view?usp=drivesdk",
+      "hr_name": "Shriya Buchasia",
+      "hr_role": "Senior Human Resources Generalist",
+      "hr_email": "",
+      "hr_phone": "",
+      "hr_linkedin": "https://www.linkedin.com/in/shriyabuchasia"
+    },
+    {
+      "is_new": false,
       "title": "Software Engineer I",
       "company": "Mastercard",
       "location": "Pune, India",
@@ -23,7 +103,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/piyush-mahamuni-018790135"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "talentrabbit",
       "location": "Bengaluru, India",
@@ -43,7 +123,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Cornerstone OnDemand",
       "location": "Hyderabad, India",
@@ -63,7 +143,7 @@
       "hr_linkedin": ""
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Engineer",
       "company": "BT Group",
       "location": "KA, India",
@@ -83,7 +163,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/saloni-khandelwal-b8aa26217"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Developer, 2027 Leadership Development Program, ION Group, India",
       "company": "ION",
       "location": "Pune Division, Maharashtra, India",
@@ -103,7 +183,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/harshita-sharma-3ab245172"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "Cornerstone OnDemand",
       "location": "Pune, India",
@@ -123,7 +203,7 @@
       "hr_linkedin": ""
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Engineer",
       "company": "Qualcomm",
       "location": "Bengaluru, Karnataka, India",
@@ -143,7 +223,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/shaileskkumar"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Software Engineer",
       "company": "TalentRabbit",
       "location": "Bengaluru, Karnataka, India",
@@ -163,7 +243,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/priyanka-gaikwad-b08196256"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Software Engineer",
       "company": "NetSfere",
       "location": "Bengaluru, Karnataka, India",
@@ -183,7 +263,7 @@
       "hr_linkedin": ""
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Application Solution Developer 1",
       "company": "Oracle",
       "location": "Bengaluru, Karnataka, India",
@@ -203,7 +283,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/teja-smitha-13b9961b3"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Product Analyst 1",
       "company": "Aditya Birla Group",
       "location": "Bengaluru, India",
@@ -223,7 +303,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/lakshay-taneja-38005798"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Associate Data Analyst",
       "company": "Capgemini",
       "location": "Hyderabad, India",
@@ -243,7 +323,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/sanchari-dutta-b3ab8133"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Business Analyst I",
       "company": "Navi",
       "location": "Bengaluru, India",
@@ -263,7 +343,7 @@
       "hr_linkedin": "https://www.linkedin.com/in/sonali-ray-697b45217"
     },
     {
-      "is_new": true,
+      "is_new": false,
       "title": "Technical Product Analyst, 2027 Leadership Development Program, ION Group, India",
       "company": "ION",
       "location": "Mumbai, Maharashtra, India",
