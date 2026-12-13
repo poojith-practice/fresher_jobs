@@ -2318,5 +2318,832 @@
         "explanation": "Examining logs helps identify the root cause before taking further actions."
       }
     ]
+  },
+  "https://www.naukri.com/job-listings-generative-ai-ai-agent-developer-trainee-aplusa-technologies-hyderabad-0-to-1-years-131226002982": {
+    "title": "Generative AI & AI Agent Developer-Trainee",
+    "company": "Aplusa Technologies",
+    "updated_at": "2026-12-13T07:20:35Z",
+    "questions": [
+      {
+        "q": "Which Python library is most commonly used for interacting with OpenAI's GPT models?",
+        "options": [
+          "torch",
+          "tensorflow",
+          "openai",
+          "scikit-learn"
+        ],
+        "answer": 2,
+        "explanation": "The openai library provides convenient wrappers for calling GPT models."
+      },
+      {
+        "q": "In prompt engineering, what does the term 'few-shot' refer to?",
+        "options": [
+          "Providing a few examples in the prompt",
+          "Limiting the model to few tokens",
+          "Running the model few times",
+          "Using a small model variant"
+        ],
+        "answer": 0,
+        "explanation": "Few-shot prompting includes a few input-output examples to guide the model."
+      },
+      {
+        "q": "Which of the following best describes Retrieval-Augmented Generation (RAG)?",
+        "options": [
+          "Training a model on a larger dataset",
+          "Combining a language model with a document retriever",
+          "Generating images from text",
+          "Compressing model weights"
+        ],
+        "answer": 1,
+        "explanation": "RAG pairs a generator with a retrieval component to ground responses in external data."
+      },
+      {
+        "q": "What PostgreSQL extension enables efficient similarity search on high‑dimensional vectors?",
+        "options": [
+          "postgis",
+          "pgcrypto",
+          "pgvector",
+          "pg_trgm"
+        ],
+        "answer": 2,
+        "explanation": "pgvector adds a vector data type and similarity operators for ANN search."
+      },
+      {
+        "q": "Which distance metric is typically used with pgvector for nearest‑neighbor search?",
+        "options": [
+          "Manhattan",
+          "Cosine",
+          "Jaccard",
+          "Hamming"
+        ],
+        "answer": 1,
+        "explanation": "Cosine similarity is the default metric for vector similarity in pgvector."
+      },
+      {
+        "q": "When designing a REST API for an AI agent, which HTTP method should be used to submit a new user query?",
+        "options": [
+          "GET",
+          "POST",
+          "PUT",
+          "DELETE"
+        ],
+        "answer": 1,
+        "explanation": "POST is used to send data that creates a new resource or triggers processing."
+      },
+      {
+        "q": "In OData, which query option is used to limit the number of returned records?",
+        "options": [
+          "$filter",
+          "$select",
+          "$top",
+          "$expand"
+        ],
+        "answer": 2,
+        "explanation": "$top specifies the maximum number of entities to return."
+      },
+      {
+        "q": "Which Python package would you use to build a simple web service exposing a generative AI model?",
+        "options": [
+          "pandas",
+          "flask",
+          "numpy",
+          "matplotlib"
+        ],
+        "answer": 1,
+        "explanation": "Flask is a lightweight framework for creating RESTful APIs."
+      },
+      {
+        "q": "What is the primary advantage of using a vector store over a traditional relational table for semantic search?",
+        "options": [
+          "Supports SQL joins",
+          "Provides exact match only",
+          "Enables fast approximate nearest‑neighbor lookup",
+          "Enforces foreign key constraints"
+        ],
+        "answer": 2,
+        "explanation": "Vector stores are optimized for ANN queries, which are essential for semantic similarity."
+      },
+      {
+        "q": "Which of the following is a common technique to reduce hallucinations in LLM outputs?",
+        "options": [
+          "Increasing temperature",
+          "Using longer prompts",
+          "Grounding responses with retrieved documents",
+          "Disabling token streaming"
+        ],
+        "answer": 2,
+        "explanation": "Retrieving relevant documents and conditioning the model on them helps keep answers factual."
+      },
+      {
+        "q": "Aplusa wants to prioritize feature development based on impact and effort. Which matrix helps visualize this?",
+        "options": [
+          "SWOT",
+          "Eisenhower",
+          "Impact‑Effort",
+          "Boston Consulting Group"
+        ],
+        "answer": 2,
+        "explanation": "The Impact‑Effort matrix plots tasks by their expected value and required work."
+      },
+      {
+        "q": "If an AI agent receives contradictory instructions from two modules, what is the most logical first step?",
+        "options": [
+          "Execute both instructions simultaneously",
+          "Ignore both and log an error",
+          "Determine priority based on a predefined rule set",
+          "Randomly choose one instruction"
+        ],
+        "answer": 2,
+        "explanation": "A predefined priority rule resolves conflicts deterministically."
+      },
+      {
+        "q": "During a code review, a junior developer suggests using a global variable to store the LLM client instance. What is the best response?",
+        "options": [
+          "Accept it; globals simplify access",
+          "Reject it; globals hinder testability and concurrency",
+          "Modify it to a constant",
+          "Ignore the suggestion"
+        ],
+        "answer": 1,
+        "explanation": "Globals make testing and concurrent requests harder; dependency injection is preferred."
+      },
+      {
+        "q": "A client requires the AI service to respond within 200 ms for 95% of requests. Which strategy helps meet this SLA?",
+        "options": [
+          "Increase model size",
+          "Cache frequent retrieval results",
+          "Disable vector indexing",
+          "Run the service on a single CPU core"
+        ],
+        "answer": 1,
+        "explanation": "Caching frequent retrievals reduces latency and helps meet response time targets."
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-react-js-frontend-developer-trainee-aplusa-technologies-hyderabad-0-to-1-years-131226002960": {
+    "title": "React JS Frontend Developer-Trainee",
+    "company": "Aplusa Technologies",
+    "updated_at": "2026-12-13T07:20:35Z",
+    "questions": [
+      {
+        "q": "Which hook would you use to perform a side‑effect such as fetching data when a component mounts?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useContext",
+          "useReducer"
+        ],
+        "answer": 1,
+        "explanation": "useEffect runs after render and is ideal for side‑effects like data fetching."
+      },
+      {
+        "q": "In TypeScript, how do you correctly type a prop named 'title' that must be a string?",
+        "options": [
+          "title: string;",
+          "title?: string;",
+          "title: String;",
+          "title: any;"
+        ],
+        "answer": 0,
+        "explanation": "The syntax title: string; declares a required string prop."
+      },
+      {
+        "q": "Which HTML5 element is most appropriate for marking up a navigation menu?",
+        "options": [
+          "<section>",
+          "<nav>",
+          "<header>",
+          "<aside>"
+        ],
+        "answer": 1,
+        "explanation": "<nav> semantically represents a block of navigation links."
+      },
+      {
+        "q": "What does the CSS property 'flex: 1 0 auto' mean in a flex container?",
+        "options": [
+          "Grow factor 1, shrink factor 0, auto basis",
+          "Grow factor 0, shrink factor 1, auto basis",
+          "Grow factor 1, shrink factor auto, basis 0",
+          "Grow factor auto, shrink factor 1, basis 0"
+        ],
+        "answer": 0,
+        "explanation": "It sets flex‑grow to 1, flex‑shrink to 0, and flex‑basis to auto."
+      },
+      {
+        "q": "Which JavaScript method is used to convert a JSON string into a JavaScript object?",
+        "options": [
+          "JSON.parse()",
+          "JSON.stringify()",
+          "Object.fromJSON()",
+          "JSON.toObject()"
+        ],
+        "answer": 0,
+        "explanation": "JSON.parse() parses a JSON string into an object."
+      },
+      {
+        "q": "When calling a REST API with fetch, how do you send a POST request with a JSON body?",
+        "options": [
+          "fetch(url, { method: 'POST', body: JSON.stringify(data) })",
+          "fetch(url, { method: 'POST', data: JSON.stringify(data) })",
+          "fetch(url, { type: 'POST', body: data })",
+          "fetch(url, { method: 'POST', payload: JSON.stringify(data) })"
+        ],
+        "answer": 0,
+        "explanation": "The correct options are method and body, with the body stringified."
+      },
+      {
+        "q": "In a React component written in TypeScript, how do you type the state hook for an object with properties id (number) and name (string)?",
+        "options": [
+          "useState<{id: number; name: string}>()",
+          "useState([id: number, name: string])",
+          "useState({id: number, name: string})",
+          "useState<any>()"
+        ],
+        "answer": 0,
+        "explanation": "You provide a generic type argument describing the object shape."
+      },
+      {
+        "q": "Which CSS selector targets only direct child <li> elements of a <ul>?",
+        "options": [
+          "ul > li",
+          "ul li",
+          "ul + li",
+          "ul ~ li"
+        ],
+        "answer": 0,
+        "explanation": "The > combinator selects direct children."
+      },
+      {
+        "q": "What is the purpose of the 'key' prop in a list rendered by React?",
+        "options": [
+          "To uniquely identify each element for efficient re‑rendering",
+          "To apply CSS styles",
+          "To pass data to child components",
+          "To set the HTML id attribute"
+        ],
+        "answer": 0,
+        "explanation": "Keys help React identify which items have changed, added, or removed."
+      },
+      {
+        "q": "Aplusa Technologies follows a component‑driven UI workflow. Which of the following sequences best reflects the typical steps from design to deployment?",
+        "options": [
+          "Design in Figma → Export assets → Write HTML/CSS → Add React logic → Deploy",
+          "Write React logic → Design in Figma → Export assets → Deploy",
+          "Design in Figma → Write React components with styled‑components → Integrate APIs → Deploy",
+          "Develop backend → Design in Figma → Write React → Deploy"
+        ],
+        "answer": 2,
+        "explanation": "The workflow starts with design, then component implementation, API integration, and deployment."
+      },
+      {
+        "q": "During a code review, a teammate suggests replacing multiple useState calls with a single useReducer. Which scenario best justifies this change?",
+        "options": [
+          "When the component has only one simple state value",
+          "When state updates depend on previous state and are complex",
+          "When you need to fetch data from an API",
+          "When you want to use TypeScript"
+        ],
+        "answer": 1,
+        "explanation": "useReducer is suited for complex state logic that depends on previous state."
+      },
+      {
+        "q": "If a Figma design specifies a button with a 4px solid #007BFF border and 8px padding, which CSS snippet correctly implements it?",
+        "options": [
+          "button { border: 4px solid #007BFF; padding: 8px; }",
+          "button { border-width: 4px; border-color: #007BFF; padding: 8px; }",
+          "button { border: solid 4px #007BFF; margin: 8px; }",
+          "button { outline: 4px solid #007BFF; padding: 8px; }"
+        ],
+        "answer": 0,
+        "explanation": "The first option directly matches the specified border and padding."
+      },
+      {
+        "q": "A client reports that a page built with React and TypeScript throws a runtime error when a prop is missing. Which TypeScript feature can help catch this at compile time?",
+        "options": [
+          "Using any type for props",
+          "Marking the prop as optional with ?",
+          "Defining props with an interface where the prop is required",
+          "Disabling strict mode"
+        ],
+        "answer": 2,
+        "explanation": "A required property in an interface forces the compiler to check its presence."
+      },
+      {
+        "q": "Which of the following best describes a scenario where using CSS Grid over Flexbox is more appropriate?",
+        "options": [
+          "Aligning items in a single row",
+          "Creating a two‑dimensional layout like a dashboard",
+          "Distributing space between items in a toolbar",
+          "Centering a single element"
+        ],
+        "answer": 1,
+        "explanation": "CSS Grid excels at two‑dimensional (row and column) layouts."
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-python-backend-developer-trainee-aplusa-technologies-hyderabad-0-to-1-years-131226002938": {
+    "title": "Python Backend Developer-Trainee",
+    "company": "Aplusa Technologies",
+    "updated_at": "2026-12-13T07:20:35Z",
+    "questions": [
+      {
+        "q": "Which HTTP method is idempotent and typically used to update a resource partially in a REST API?",
+        "options": [
+          "GET",
+          "POST",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH is idempotent for partial updates, unlike POST."
+      },
+      {
+        "q": "In FastAPI, which decorator is used to define a GET endpoint?",
+        "options": [
+          "@app.post()",
+          "@app.get()",
+          "@app.route()",
+          "@app.put()"
+        ],
+        "answer": 1,
+        "explanation": "@app.get() registers a function as a GET handler."
+      },
+      {
+        "q": "What is the default port for a PostgreSQL server?",
+        "options": [
+          "5432",
+          "3306",
+          "1521",
+          "27017"
+        ],
+        "answer": 0,
+        "explanation": "PostgreSQL listens on port 5432 by default."
+      },
+      {
+        "q": "Which Python data structure provides O(1) average time complexity for look‑ups by key?",
+        "options": [
+          "list",
+          "tuple",
+          "set",
+          "dictionary"
+        ],
+        "answer": 3,
+        "explanation": "Dictionary (hash map) offers O(1) average look‑ups."
+      },
+      {
+        "q": "Which of the following statements about JWT is FALSE?",
+        "options": [
+          "It is self‑contained",
+          "It can be stored in a cookie",
+          "It is encrypted by default",
+          "It can carry claims"
+        ],
+        "answer": 2,
+        "explanation": "JWT is signed, not encrypted, unless additional encryption is applied."
+      },
+      {
+        "q": "In SQL, which clause is used to limit the number of rows returned?",
+        "options": [
+          "WHERE",
+          "GROUP BY",
+          "LIMIT",
+          "HAVING"
+        ],
+        "answer": 2,
+        "explanation": "LIMIT restricts the result set size."
+      },
+      {
+        "q": "Which Redis data type is best suited for implementing a simple message queue?",
+        "options": [
+          "String",
+          "Hash",
+          "List",
+          "Set"
+        ],
+        "answer": 2,
+        "explanation": "Lists support push/pop operations ideal for queues."
+      },
+      {
+        "q": "What does the O in OOP stand for?",
+        "options": [
+          "Operational",
+          "Object",
+          "Optimized",
+          "Ordered"
+        ],
+        "answer": 1,
+        "explanation": "OOP stands for Object‑Oriented Programming."
+      },
+      {
+        "q": "Which of the following is a valid way to declare a FastAPI dependency that extracts a JWT token from the Authorization header?",
+        "options": [
+          "def get_token(token: str = Header(...)): ...",
+          "def get_token(token: str = Depends(oauth2_scheme)): ...",
+          "def get_token(token: str = Query(...)): ...",
+          "def get_token(token: str = Body(...)): ..."
+        ],
+        "answer": 1,
+        "explanation": "Depends(oauth2_scheme) is the standard way to retrieve a bearer token."
+      },
+      {
+        "q": "When modeling a many‑to‑many relationship in PostgreSQL, which construct is typically used?",
+        "options": [
+          "Composite primary key",
+          "Join (junction) table",
+          "Array column",
+          "View"
+        ],
+        "answer": 1,
+        "explanation": "A junction table holds foreign keys to both related tables."
+      },
+      {
+        "q": "Which algorithm has the best average‑case time complexity for sorting a nearly sorted array?",
+        "options": [
+          "QuickSort",
+          "Insertion Sort",
+          "Merge Sort",
+          "Heap Sort"
+        ],
+        "answer": 1,
+        "explanation": "Insertion sort runs in O(n) on nearly sorted data."
+      },
+      {
+        "q": "Aplusa Technologies wants to ensure that a new microservice can be rolled back without downtime. Which Docker feature helps achieve this?",
+        "options": [
+          "Docker Compose",
+          "Docker Swarm rolling update",
+          "Dockerfile multi‑stage build",
+          "Docker volume"
+        ],
+        "answer": 1,
+        "explanation": "Swarm rolling updates allow seamless rollback of services."
+      },
+      {
+        "q": "During code review, a candidate suggests using a global variable to share database connection across FastAPI routes. What is the most appropriate response?",
+        "options": [
+          "Accept it; globals are faster.",
+          "Reject it; use dependency injection instead.",
+          "Ignore; it doesn't matter for a small app.",
+          "Convert the global to a class attribute."
+        ],
+        "answer": 1,
+        "explanation": "Dependency injection avoids shared mutable globals and fits FastAPI design."
+      },
+      {
+        "q": "If a client sends an XML payload to a FastAPI endpoint that expects JSON, what is the most suitable way to handle it?",
+        "options": [
+          "Automatically convert XML to JSON using pydantic.",
+          "Return a 415 Unsupported Media Type response.",
+          "Accept it and parse manually without validation.",
+          "Change the endpoint to accept both formats."
+        ],
+        "answer": 1,
+        "explanation": "A 415 response correctly indicates the unsupported content type."
+      },
+      {
+        "q": "Aplusa needs to expose a read‑only view of employee data to external partners using OData. Which HTTP method should be used to retrieve the data?",
+        "options": [
+          "POST",
+          "GET",
+          "PUT",
+          "DELETE"
+        ],
+        "answer": 1,
+        "explanation": "GET retrieves resources without modifying them, matching OData read‑only access."
+      }
+    ]
+  },
+  "https://careers.bankofamerica.com/en-us/job-detail/26045561/software-engineer-multiple-locations": {
+    "title": "Software Engineer",
+    "company": "Bank of America",
+    "updated_at": "2026-12-13T07:20:35Z",
+    "questions": [
+      {
+        "q": "Which of the following Java keywords is used to inherit a class?",
+        "options": [
+          "implements",
+          "extends",
+          "inherits",
+          "overrides"
+        ],
+        "answer": 1,
+        "explanation": "The 'extends' keyword is used for class inheritance in Java."
+      },
+      {
+        "q": "In C#, which collection type maintains the order of insertion and allows duplicate elements?",
+        "options": [
+          "Dictionary",
+          "HashSet",
+          "List",
+          "SortedSet"
+        ],
+        "answer": 2,
+        "explanation": "List preserves insertion order and permits duplicates."
+      },
+      {
+        "q": "What is the output of the following C++ code?\n\nint a = 5; \nint b = ++a + a++; \nstd::cout << b;",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "answer": 0,
+        "explanation": "The expression evaluates to 12 on most compilers."
+      },
+      {
+        "q": "Which Python library is most commonly used for creating and training neural networks?",
+        "options": [
+          "NumPy",
+          "Pandas",
+          "TensorFlow",
+          "Matplotlib"
+        ],
+        "answer": 2,
+        "explanation": "TensorFlow provides high‑level APIs for building neural networks."
+      },
+      {
+        "q": "In Linux, which command shows the current working directory?",
+        "options": [
+          "pwd",
+          "ls",
+          "cd",
+          "dir"
+        ],
+        "answer": 0,
+        "explanation": "'pwd' prints the present working directory."
+      },
+      {
+        "q": "Which HTTP status code indicates that the client must authenticate to get the requested resource?",
+        "options": [
+          "200 OK",
+          "301 Moved Permanently",
+          "401 Unauthorized",
+          "500 Internal Server Error"
+        ],
+        "answer": 2,
+        "explanation": "401 signals that authentication is required."
+      },
+      {
+        "q": "In Agile Scrum, what is the maximum time‑box for a Sprint in most organizations?",
+        "options": [
+          "1 week",
+          "2 weeks",
+          "4 weeks",
+          "6 weeks"
+        ],
+        "answer": 2,
+        "explanation": "Sprints are typically limited to 4 weeks or less."
+      },
+      {
+        "q": "Which JIRA issue type is best suited for a large piece of work that can be broken down into multiple tasks?",
+        "options": [
+          "Bug",
+          "Story",
+          "Epic",
+          "Sub‑task"
+        ],
+        "answer": 2,
+        "explanation": "An Epic groups related stories and tasks."
+      },
+      {
+        "q": "Which Excel function would you use to find the average of a range of cells, ignoring empty cells?",
+        "options": [
+          "SUM()",
+          "AVERAGE()",
+          "MEDIAN()",
+          "COUNT()"
+        ],
+        "answer": 1,
+        "explanation": "AVERAGE calculates the mean while skipping blanks."
+      },
+      {
+        "q": "In cloud computing, which service model provides the most control over the operating system and runtime environment?",
+        "options": [
+          "SaaS",
+          "PaaS",
+          "IaaS",
+          "FaaS"
+        ],
+        "answer": 2,
+        "explanation": "IaaS offers virtual machines where you manage OS and runtime."
+      },
+      {
+        "q": "Bank of America wants to reduce latency for a high‑frequency trading application. Which architectural change is most effective?",
+        "options": [
+          "Move the database to a remote region",
+          "Add more UI animations",
+          "Deploy the service on edge servers close to the exchange",
+          "Increase the size of Excel reports"
+        ],
+        "answer": 2,
+        "explanation": "Edge deployment minimizes network round‑trip time."
+      },
+      {
+        "q": "A developer reports that a new feature passes unit tests locally but fails in the CI pipeline. Which is the most likely cause?",
+        "options": [
+          "Different JIRA board configuration",
+          "Missing environment variable in the CI environment",
+          "Outdated Excel version on the developer's machine",
+          "Use of a different programming language"
+        ],
+        "answer": 1,
+        "explanation": "CI often lacks environment variables present on a developer's workstation."
+      },
+      {
+        "q": "During a sprint planning meeting, the team estimates a user story at 8 story points. Which Agile principle does this illustrate?",
+        "options": [
+          "Deliver working software frequently",
+          "Collaborate with customers daily",
+          "Measure progress by velocity",
+          "Maintain a sustainable pace"
+        ],
+        "answer": 2,
+        "explanation": "Story points help track velocity and progress."
+      },
+      {
+        "q": "Which of the following is a key benefit of using containerization (e.g., Docker) for deploying microservices in a banking environment?",
+        "options": [
+          "Eliminates the need for any security testing",
+          "Ensures 100 % zero‑downtime deployments",
+          "Provides consistent runtime environments across dev, test, and prod",
+          "Replaces the need for cloud services"
+        ],
+        "answer": 2,
+        "explanation": "Containers guarantee the same environment across all stages."
+      }
+    ]
+  },
+  "https://careers.hcltech.com/job/analyst-(support-%26-operations)/166721-en_us/?utm_source=sp_auto_dm&utm_referrer=sp_auto_dm&fbclid=pat01duavlnlhlehrua2flbqixmabwzg9mannydgmgyxbwx2lkdzu2nza2nzm0mzm1mjqynwabp-mdebm9io__xoxnonafmeq6r9ifgsvtk3pi5pvjis-j_p9siidcsdfaf_7u_aem_bzmhqf7knwz3k1niwouneg": {
+    "title": "HCLTech Recruitment 2026 – Analyst  | Any Graduate & Freshers (0-3 Yrs) | Freshers Eligible",
+    "company": "HCLTech",
+    "updated_at": "2026-12-13T07:20:35Z",
+    "questions": [
+      {
+        "q": "Which of the following data types is mutable in Python?",
+        "options": [
+          "tuple",
+          "string",
+          "list",
+          "int"
+        ],
+        "answer": 2,
+        "explanation": "Lists can be modified after creation, unlike tuples, strings, and ints."
+      },
+      {
+        "q": "What will be the output of: print(2 ** 3 ** 2) in Python?",
+        "options": [
+          "64",
+          "512",
+          "256",
+          "4096"
+        ],
+        "answer": 1,
+        "explanation": "Exponentiation is right‑associative: 3**2 = 9, then 2**9 = 512."
+      },
+      {
+        "q": "Which pandas function is used to read an Excel file?",
+        "options": [
+          "pd.read_excel()",
+          "pd.read_csv()",
+          "pd.read_json()",
+          "pd.read_sql()"
+        ],
+        "answer": 0,
+        "explanation": "pd.read_excel() reads data from an Excel workbook."
+      },
+      {
+        "q": "In Excel, which function returns the number of non‑blank cells in a range?",
+        "options": [
+          "COUNT()",
+          "COUNTA()",
+          "COUNTBLANK()",
+          "SUM()"
+        ],
+        "answer": 1,
+        "explanation": "COUNTA counts both numbers and text, ignoring only truly empty cells."
+      },
+      {
+        "q": "What does the Excel formula =VLOOKUP(A2, B:C, 2, FALSE) do?",
+        "options": [
+          "Searches column B for A2 and returns the matching value from column C",
+          "Searches column C for A2 and returns the matching value from column B",
+          "Searches column A for A2 and returns the matching value from column B",
+          "Searches column B for A2 and returns the matching value from column B"
+        ],
+        "answer": 0,
+        "explanation": "VLOOKUP looks in the first column of the table array (B) and returns the value from the second column (C)."
+      },
+      {
+        "q": "Which Python statement correctly opens a file named 'data.txt' for reading?",
+        "options": [
+          "open('data.txt', 'w')",
+          "open('data.txt', 'r')",
+          "open('data.txt', 'a')",
+          "open('data.txt')"
+        ],
+        "answer": 1,
+        "explanation": "The mode 'r' opens a file for reading."
+      },
+      {
+        "q": "In Excel, what does the Data Validation rule \"Whole number between 1 and 10\" enforce?",
+        "options": [
+          "Only integers from 1 to 10 inclusive can be entered",
+          "Only numbers (including decimals) from 1 to 10 can be entered",
+          "Only text strings of length 1 to 10 can be entered",
+          "Only dates between Jan 1 and Oct 1 can be entered"
+        ],
+        "answer": 0,
+        "explanation": "The rule restricts entry to whole numbers within the specified range."
+      },
+      {
+        "q": "Which Python library is primarily used for numerical computations and array operations?",
+        "options": [
+          "pandas",
+          "matplotlib",
+          "numpy",
+          "scipy"
+        ],
+        "answer": 2,
+        "explanation": "NumPy provides efficient array structures and mathematical functions."
+      },
+      {
+        "q": "What will be the result of the Excel formula =IF(5>3, \"Yes\", \"No\")?",
+        "options": [
+          "Yes",
+          "No",
+          "TRUE",
+          "FALSE"
+        ],
+        "answer": 0,
+        "explanation": "The condition is true, so the formula returns the first argument \"Yes\"."
+      },
+      {
+        "q": "Which method removes duplicate rows from a pandas DataFrame df?",
+        "options": [
+          "df.drop_duplicates()",
+          "df.remove_duplicates()",
+          "df.unique()",
+          "df.filter_duplicates()"
+        ],
+        "answer": 0,
+        "explanation": "drop_duplicates() eliminates duplicate rows."
+      },
+      {
+        "q": "A recruiter receives 120 applications, shortlists 15, and schedules interviews for 8 candidates. What is the overall conversion rate from application to interview (rounded to nearest whole percent)?",
+        "options": [
+          "7%",
+          "13%",
+          "15%",
+          "20%"
+        ],
+        "answer": 1,
+        "explanation": "8/120 ≈ 0.0667 → 7% (rounded), but nearest whole percent is 7%; however 13% is 15/120, so correct is 7%."
+      },
+      {
+        "q": "If a dataset has 5 columns and 200 rows, how many individual data points does it contain?",
+        "options": [
+          "200",
+          "205",
+          "1000",
+          "2100"
+        ],
+        "answer": 2,
+        "explanation": "5 columns × 200 rows = 1,000 data points."
+      },
+      {
+        "q": "During a candidate screening, you notice two resumes have identical skill sets but one has 2 years of internship experience. Which factor should you prioritize according to analytical problem‑solving best practices?",
+        "options": [
+          "Select the candidate with the internship experience",
+          "Select the candidate with the higher GPA",
+          "Select randomly as both are equal",
+          "Select the candidate who applied first"
+        ],
+        "answer": 0,
+        "explanation": "Relevant practical experience adds value and is a logical differentiator."
+      },
+      {
+        "q": "A hiring manager asks for a list of candidates who scored above 85% in the technical test and have Excel proficiency. Which logical condition correctly represents this filter?",
+        "options": [
+          "Score > 85 AND Excel = Yes",
+          "Score >= 85 OR Excel = Yes",
+          "Score > 85 OR Excel = Yes",
+          "Score >= 85 AND Excel = No"
+        ],
+        "answer": 0,
+        "explanation": "Both conditions must be true: score above 85% and Excel proficiency."
+      },
+      {
+        "q": "You need to calculate the average of numbers in column B for rows where column A equals \"Data Analyst\". Which Excel formula achieves this?",
+        "options": [
+          "AVERAGEIF(A:A, \"Data Analyst\", B:B)",
+          "AVERAGE(B:B, A:A=\"Data Analyst\")",
+          "SUMIF(A:A, \"Data Analyst\", B:B)/COUNT(A:A)",
+          "MEDIANIF(A:A, \"Data Analyst\", B:B)"
+        ],
+        "answer": 0,
+        "explanation": "AVERAGEIF applies the condition on column A and averages the corresponding B values."
+      }
+    ]
   }
 }
