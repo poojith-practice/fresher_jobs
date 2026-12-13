@@ -3145,5 +3145,349 @@
         "explanation": "AVERAGEIF applies the condition on column A and averages the corresponding B values."
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4500597197": {
+    "title": "Business Analyst",
+    "company": "Infosys",
+    "updated_at": "2026-12-13T11:18:26Z",
+    "questions": [
+      {
+        "q": "Which of the following best describes a Business Process Model and Notation (BPMN) diagram?",
+        "options": [
+          "A flowchart that shows system architecture",
+          "A graphical representation of business processes using standardized symbols",
+          "A data schema for database design",
+          "A project schedule using Gantt charts"
+        ],
+        "answer": 1,
+        "explanation": "BPMN diagrams use standardized symbols to visually represent business processes."
+      },
+      {
+        "q": "In requirement documentation, what does the acronym 'MoSCoW' stand for?",
+        "options": [
+          "Must, Optional, Should, Could, Won't",
+          "Must, Should, Could, Won't, Optional",
+          "Must, Should, Could, Won't",
+          "Must, Should, Could, Won't, Will"
+        ],
+        "answer": 2,
+        "explanation": "MoSCoW prioritization categorizes requirements as Must, Should, Could, and Won't."
+      },
+      {
+        "q": "Which data quality dimension measures the extent to which data values are accurate and reliable?",
+        "options": [
+          "Completeness",
+          "Timeliness",
+          "Validity",
+          "Accuracy"
+        ],
+        "answer": 3,
+        "explanation": "Accuracy assesses how correct and reliable the data values are."
+      },
+      {
+        "q": "When conducting a stakeholder analysis, which matrix is commonly used to map influence versus interest?",
+        "options": [
+          "RACI matrix",
+          "SWOT analysis",
+          "Power/Interest grid",
+          "PESTLE analysis"
+        ],
+        "answer": 2,
+        "explanation": "The Power/Interest grid plots stakeholders based on their influence and interest."
+      },
+      {
+        "q": "What is the primary purpose of a Use Case Diagram in requirements gathering?",
+        "options": [
+          "To model database tables",
+          "To depict system architecture",
+          "To illustrate interactions between actors and the system",
+          "To define network protocols"
+        ],
+        "answer": 2,
+        "explanation": "Use case diagrams show how actors interact with the system to achieve goals."
+      },
+      {
+        "q": "Which of the following is NOT a typical activity in Business Process Analysis?",
+        "options": [
+          "Process mapping",
+          "Root cause analysis",
+          "Code compilation",
+          "Gap analysis"
+        ],
+        "answer": 2,
+        "explanation": "Code compilation is a software development activity, not a business process analysis task."
+      },
+      {
+        "q": "In a Requirements Traceability Matrix (RTM), what is being linked?",
+        "options": [
+          "Test cases to defects",
+          "Business objectives to project budget",
+          "Requirements to design, development, and testing artifacts",
+          "Stakeholders to communication plans"
+        ],
+        "answer": 2,
+        "explanation": "An RTM links each requirement to its corresponding design, code, and test artifacts."
+      },
+      {
+        "q": "Which SQL clause is most appropriate for identifying duplicate records that may affect data quality?",
+        "options": [
+          "GROUP BY",
+          "HAVING",
+          "DISTINCT",
+          "ORDER BY"
+        ],
+        "answer": 1,
+        "explanation": "HAVING can filter groups to find those with count > 1, revealing duplicates."
+      },
+      {
+        "q": "During a requirement elicitation interview, the analyst asks a stakeholder, \"What would happen if the current system crashes?\" This question is an example of:",
+        "options": [
+          "Open-ended question",
+          "Closed-ended question",
+          "Leading question",
+          "Clarifying question"
+        ],
+        "answer": 0,
+        "explanation": "The question invites the stakeholder to elaborate, making it open-ended."
+      },
+      {
+        "q": "Which document typically contains functional requirements, non‑functional requirements, and assumptions?",
+        "options": [
+          "Business Case",
+          "Project Charter",
+          "Software Requirements Specification (SRS)",
+          "Stakeholder Register"
+        ],
+        "answer": 2,
+        "explanation": "The SRS captures functional, non‑functional requirements, and assumptions."
+      },
+      {
+        "q": "Infosys follows a 'client‑first' delivery model. If a client requests a change that conflicts with existing compliance rules, the Business Analyst should:",
+        "options": [
+          "Immediately implement the change to satisfy the client",
+          "Escalate to the compliance team and propose alternatives",
+          "Ignore the compliance issue and document it later",
+          "Reject the change without discussion"
+        ],
+        "answer": 1,
+        "explanation": "The analyst must involve compliance and suggest alternative solutions."
+      },
+      {
+        "q": "A process improvement initiative at Infosys reduced order processing time from 8 days to 5 days. Which KPI best reflects this improvement?",
+        "options": [
+          "Cycle Time",
+          "Defect Density",
+          "Customer Satisfaction Score",
+          "Employee Turnover Rate"
+        ],
+        "answer": 0,
+        "explanation": "Cycle Time measures the total time taken to complete a process."
+      },
+      {
+        "q": "During data profiling, you notice 15% of customer records have missing email addresses. Which data quality action should be taken first?",
+        "options": [
+          "Delete the records",
+          "Flag them for enrichment",
+          "Ignore as insignificant",
+          "Convert missing values to 'N/A'"
+        ],
+        "answer": 1,
+        "explanation": "Enrichment (e.g., sourcing missing emails) is the appropriate first step."
+      },
+      {
+        "q": "In a scenario where two departments have overlapping responsibilities, the Business Analyst should use which technique to clarify roles?",
+        "options": [
+          "RACI matrix",
+          "PERT chart",
+          "Fishbone diagram",
+          "Monte Carlo simulation"
+        ],
+        "answer": 0,
+        "explanation": "A RACI matrix defines Responsible, Accountable, Consulted, and Informed roles."
+      },
+      {
+        "q": "If a requirement is stated as \"The system shall respond within 2 seconds,\" which quality attribute does it represent?",
+        "options": [
+          "Reliability",
+          "Usability",
+          "Performance",
+          "Security"
+        ],
+        "answer": 2,
+        "explanation": "Response time is a performance attribute."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4500119609/": {
+    "title": "Software Engineer I",
+    "company": "nordson corporation",
+    "updated_at": "2026-12-13T11:18:26Z",
+    "questions": [
+      {
+        "q": "Which of the following is the correct way to declare a read‑only property in C#?",
+        "options": [
+          "public int Id { get; set; }",
+          "public int Id { get; private set; }",
+          "public int Id { get; } = 0;",
+          "public readonly int Id;"
+        ],
+        "answer": 2,
+        "explanation": "Using get; without a set accessor makes the property read‑only."
+      },
+      {
+        "q": "In ASP.NET Core, which middleware component is responsible for routing HTTP requests to controller actions?",
+        "options": [
+          "UseStaticFiles()",
+          "UseRouting()",
+          "UseEndpoints()",
+          "UseAuthentication()"
+        ],
+        "answer": 1,
+        "explanation": "UseRouting() adds the routing middleware that matches request URLs to endpoints."
+      },
+      {
+        "q": "What is the default binding mode for a WPF TextBox's Text property?",
+        "options": [
+          "OneWay",
+          "TwoWay",
+          "OneTime",
+          "OneWayToSource"
+        ],
+        "answer": 1,
+        "explanation": "TextBox.Text binds TwoWay by default, allowing changes to flow both ways."
+      },
+      {
+        "q": "Which event is typically used to perform cleanup before a WinForms form is closed?",
+        "options": [
+          "Load",
+          "Closing",
+          "Closed",
+          "Disposed"
+        ],
+        "answer": 1,
+        "explanation": "The Closing event occurs before the form is actually closed, allowing cancellation or cleanup."
+      },
+      {
+        "q": "In .NET, which collection type provides O(1) average-time complexity for look‑ups by key?",
+        "options": [
+          "List<T>",
+          "Dictionary<TKey,TValue>",
+          "Queue<T>",
+          "Stack<T>"
+        ],
+        "answer": 1,
+        "explanation": "Dictionary<TKey,TValue> implements a hash table with constant‑time key look‑ups."
+      },
+      {
+        "q": "Which of the following statements about async/await in C# is true?",
+        "options": [
+          "await can only be used inside a method marked async.",
+          "async methods always run on a separate thread.",
+          "await blocks the calling thread until the task completes.",
+          "async methods must return Task or Task<T>."
+        ],
+        "answer": 0,
+        "explanation": "The await keyword can only appear inside a method declared with the async modifier."
+      },
+      {
+        "q": "In WPF, what is the purpose of the DataContext property?",
+        "options": [
+          "Specifies the visual theme of a control.",
+          "Defines the layout container for child elements.",
+          "Provides the source object for data binding.",
+          "Sets the default command target."
+        ],
+        "answer": 2,
+        "explanation": "DataContext is the source object that bindings on a control will use by default."
+      },
+      {
+        "q": "Which design pattern is most commonly used to separate UI logic from business logic in a WPF application?",
+        "options": [
+          "MVC",
+          "MVVM",
+          "MVP",
+          "Singleton"
+        ],
+        "answer": 1,
+        "explanation": "Model‑View‑ViewModel (MVVM) is the standard pattern for WPF applications."
+      },
+      {
+        "q": "What does the 'using' statement ensure when working with IDisposable objects in C#?",
+        "options": [
+          "The object is thread‑safe.",
+          "The object is automatically disposed at the end of the block.",
+          "The object is serialized.",
+          "The object is cached for reuse."
+        ],
+        "answer": 1,
+        "explanation": "The using block calls Dispose automatically when execution leaves the block."
+      },
+      {
+        "q": "Which NuGet package would you add to a .NET project to enable Entity Framework Core support?",
+        "options": [
+          "Microsoft.EntityFramework",
+          "System.Data.SqlClient",
+          "Microsoft.EntityFrameworkCore",
+          "Newtonsoft.Json"
+        ],
+        "answer": 2,
+        "explanation": "Microsoft.EntityFrameworkCore contains the core EF Core functionality."
+      },
+      {
+        "q": "Nordson's products often require precise temperature control. If a web‑based monitoring dashboard shows a temperature reading that is 2 °C higher than the sensor value, which of the following is the most logical first step?",
+        "options": [
+          "Recalibrate the sensor immediately.",
+          "Check for a data‑conversion (e.g., Celsius ↔ Fahrenheit) error in the code.",
+          "Restart the web server.",
+          "Ignore it; a 2 °C variance is negligible."
+        ],
+        "answer": 1,
+        "explanation": "A conversion error is a common cause of a consistent offset and should be verified first."
+      },
+      {
+        "q": "During an Agile sprint, the team discovers a critical bug that blocks the current user story. What is the best practice for handling this situation?",
+        "options": [
+          "Push the bug to the next sprint to keep the current sprint on schedule.",
+          "Stop all work, fix the bug, and then resume the sprint.",
+          "Log the bug, continue the sprint, and schedule the fix for the next sprint.",
+          "Raise the issue in the daily stand‑up and re‑prioritize the backlog if needed."
+        ],
+        "answer": 3,
+        "explanation": "Agile encourages raising the impediment in the stand‑up and re‑prioritizing, not halting the entire sprint."
+      },
+      {
+        "q": "Nordson values continuous improvement. Which metric would best indicate the effectiveness of a newly deployed web feature for customers?",
+        "options": [
+          "Number of lines of code written.",
+          "Average page load time.",
+          "Count of Git commits.",
+          "Number of unit tests passed."
+        ],
+        "answer": 1,
+        "explanation": "Average page load time directly reflects user experience and performance improvements."
+      },
+      {
+        "q": "A junior developer suggests using a static class to store application‑wide configuration values that may change at runtime. What is the most appropriate response?",
+        "options": [
+          "Agree; static classes are ideal for configuration.",
+          "Explain that static state is immutable and cannot change.",
+          "Suggest using a singleton or dependency‑injected options pattern instead.",
+          "Recommend moving the values to a database."
+        ],
+        "answer": 2,
+        "explanation": "A singleton or DI‑injected options pattern allows mutable, testable configuration, unlike static classes."
+      },
+      {
+        "q": "In a WinForms application, you need to update a label from a background thread. Which approach is correct?",
+        "options": [
+          "Set label.Text directly; WinForms is thread‑safe.",
+          "Use Control.Invoke or BeginInvoke to marshal the update to the UI thread.",
+          "Disable cross‑thread checking in the project settings.",
+          "Wrap the label in a Task and await it."
+        ],
+        "answer": 1,
+        "explanation": "WinForms controls must be accessed on the UI thread via Invoke/BeginInvoke."
+      }
+    ]
   }
 }
