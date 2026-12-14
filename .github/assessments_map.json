@@ -3661,5 +3661,810 @@
         "explanation": "A switch‑case within a loop cleanly maps states to actions."
       }
     ]
+  },
+  "https://www.naukri.com/job-listings-python-developer-fresher-shashwath-solution-pune-0-to-1-years-141226916031": {
+    "title": "Python Developer - Fresher",
+    "company": "Shashwath Solution",
+    "updated_at": "2026-12-14T11:19:24Z",
+    "questions": [
+      {
+        "q": "Which of the following is the correct way to create a virtual environment for a Python project?",
+        "options": [
+          "python -m venv env",
+          "pip install virtualenv",
+          "virtualenv create env",
+          "python3 -m pipenv"
+        ],
+        "answer": 0,
+        "explanation": "The standard command is 'python -m venv env' to create a virtual environment."
+      },
+      {
+        "q": "In Django, which file defines the URL patterns for an app?",
+        "options": [
+          "models.py",
+          "views.py",
+          "urls.py",
+          "admin.py"
+        ],
+        "answer": 2,
+        "explanation": "URL patterns are defined in the urls.py file."
+      },
+      {
+        "q": "What is the default port on which a Django development server runs?",
+        "options": [
+          "8000",
+          "8080",
+          "5000",
+          "3000"
+        ],
+        "answer": 0,
+        "explanation": "The default port is 8000."
+      },
+      {
+        "q": "Which SQL statement is used to retrieve data from a MySQL database?",
+        "options": [
+          "GET",
+          "SELECT",
+          "FETCH",
+          "RETRIEVE"
+        ],
+        "answer": 1,
+        "explanation": "SELECT is used to retrieve data."
+      },
+      {
+        "q": "In PostgreSQL, which data type is most appropriate for storing JSON data?",
+        "options": [
+          "TEXT",
+          "JSON",
+          "VARCHAR",
+          "BLOB"
+        ],
+        "answer": 1,
+        "explanation": "PostgreSQL provides a native JSON data type."
+      },
+      {
+        "q": "Which HTTP method is typically used to create a new resource in a RESTful API?",
+        "options": [
+          "GET",
+          "PUT",
+          "POST",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "POST is used to create new resources."
+      },
+      {
+        "q": "What does the 'git merge' command do?",
+        "options": [
+          "Deletes a branch",
+          "Combines changes from another branch into the current branch",
+          "Shows commit history",
+          "Creates a new repository"
+        ],
+        "answer": 1,
+        "explanation": "git merge integrates changes from another branch."
+      },
+      {
+        "q": "Which of the following is a valid way to define a many-to-one relationship in Odoo models?",
+        "options": [
+          "fields.One2many",
+          "fields.Many2many",
+          "fields.Many2one",
+          "fields.Reference"
+        ],
+        "answer": 2,
+        "explanation": "fields.Many2one defines a many-to-one relationship."
+      },
+      {
+        "q": "In HTML5, which tag is used to embed JavaScript code?",
+        "options": [
+          "<script>",
+          "<js>",
+          "<code>",
+          "<embed>"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag embeds JavaScript."
+      },
+      {
+        "q": "Which CSS property is used to change the text color of an element?",
+        "options": [
+          "font-color",
+          "text-color",
+          "color",
+          "foreground"
+        ],
+        "answer": 2,
+        "explanation": "The 'color' property sets text color."
+      },
+      {
+        "q": "A client sends a request to an AWS Lambda function via API Gateway. Which service is responsible for scaling the function automatically?",
+        "options": [
+          "Amazon EC2",
+          "AWS Auto Scaling",
+          "AWS Lambda",
+          "Amazon S3"
+        ],
+        "answer": 2,
+        "explanation": "AWS Lambda automatically scales based on incoming requests."
+      },
+      {
+        "q": "You need to store a large amount of unstructured log data for later analysis. Which AWS service is most suitable?",
+        "options": [
+          "Amazon RDS",
+          "Amazon DynamoDB",
+          "Amazon S3",
+          "Amazon Redshift"
+        ],
+        "answer": 2,
+        "explanation": "Amazon S3 is ideal for storing large unstructured data."
+      },
+      {
+        "q": "If a Python function is defined as 'def foo(x, y=5, *args, **kwargs):', which of the following calls will raise a TypeError?",
+        "options": [
+          "foo(1, 2, 3)",
+          "foo(1, y=2)",
+          "foo()",
+          "foo(1, 2, 3, 4, a=5)"
+        ],
+        "answer": 2,
+        "explanation": "Calling foo() without the required positional argument x raises TypeError."
+      },
+      {
+        "q": "During a code review, you notice a function that opens a file but never closes it. Which Python construct can ensure the file is properly closed?",
+        "options": [
+          "try/except",
+          "with statement",
+          "finally block",
+          "assert statement"
+        ],
+        "answer": 1,
+        "explanation": "The 'with' statement automatically closes the file."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4500813268/": {
+    "title": "IT Analyst I - Global Web",
+    "company": "Allegion",
+    "updated_at": "2026-12-14T11:19:24Z",
+    "questions": [
+      {
+        "q": "Which HTTP method is typically used to retrieve data without causing side effects?",
+        "options": [
+          "POST",
+          "GET",
+          "PUT",
+          "DELETE"
+        ],
+        "answer": 1,
+        "explanation": "GET requests fetch data and are safe and idempotent."
+      },
+      {
+        "q": "In a GraphQL query, what does the term \"field\" refer to?",
+        "options": [
+          "A server endpoint",
+          "A type of mutation",
+          "A piece of data requested",
+          "A caching strategy"
+        ],
+        "answer": 2,
+        "explanation": "A field specifies the exact piece of data you want returned."
+      },
+      {
+        "q": "Which of the following is a common CI/CD tool used to automate builds and deployments?",
+        "options": [
+          "Jenkins",
+          "Photoshop",
+          "WordPress",
+          "MySQL"
+        ],
+        "answer": 0,
+        "explanation": "Jenkins is widely used for continuous integration and delivery pipelines."
+      },
+      {
+        "q": "When using a front‑end framework with client‑side data binding, what is the primary benefit?",
+        "options": [
+          "Manual DOM updates",
+          "Reduced server load",
+          "Automatic UI updates when data changes",
+          "Hard‑coded HTML"
+        ],
+        "answer": 2,
+        "explanation": "Data binding keeps the UI in sync automatically with underlying data."
+      },
+      {
+        "q": "Which of the following best describes a CMS workflow?",
+        "options": [
+          "A sequence of steps for content creation, review, and publishing",
+          "A database backup routine",
+          "A network security protocol",
+          "A front‑end styling guide"
+        ],
+        "answer": 0,
+        "explanation": "CMS workflows manage content lifecycle from draft to live."
+      },
+      {
+        "q": "In unit testing, what is a \"mock\" used for?",
+        "options": [
+          "To improve UI performance",
+          "To simulate external dependencies",
+          "To compress code",
+          "To encrypt data"
+        ],
+        "answer": 1,
+        "explanation": "Mocks replace real dependencies so tests can run in isolation."
+      },
+      {
+        "q": "Which HTML attribute is used to bind a variable to an input element in Angular?",
+        "options": [
+          "ng-model",
+          "class",
+          "src",
+          "href"
+        ],
+        "answer": 0,
+        "explanation": "ng-model creates two‑way data binding between the input and a component variable."
+      },
+      {
+        "q": "What does REST stand for?",
+        "options": [
+          "Remote Execution Service Technology",
+          "Representational State Transfer",
+          "Real‑time Event Streaming",
+          "Recursive Entity Syntax Tree"
+        ],
+        "answer": 1,
+        "explanation": "REST is an architectural style called Representational State Transfer."
+      },
+      {
+        "q": "Which command in Git is used to integrate changes from a remote branch into the current branch?",
+        "options": [
+          "git clone",
+          "git merge",
+          "git init",
+          "git status"
+        ],
+        "answer": 1,
+        "explanation": "git merge combines changes from another branch into the current one."
+      },
+      {
+        "q": "In a CI pipeline, which stage typically runs automated unit tests?",
+        "options": [
+          "Deploy",
+          "Build",
+          "Test",
+          "Monitor"
+        ],
+        "answer": 2,
+        "explanation": "The Test stage executes unit tests after the code is built."
+      },
+      {
+        "q": "Allegion’s products focus on security solutions; which of the following scenarios best illustrates a user‑centric design approach for a new smart lock UI?",
+        "options": [
+          "Adding many advanced settings on the main screen",
+          "Displaying only essential lock/unlock controls with clear feedback",
+          "Requiring users to read a 20‑page manual before first use",
+          "Using complex jargon in button labels"
+        ],
+        "answer": 1,
+        "explanation": "A user‑centric UI shows essential controls clearly and provides immediate feedback."
+      },
+      {
+        "q": "If a web page loads slowly due to large image assets, which front‑end technique can improve performance?",
+        "options": [
+          "Increasing CSS specificity",
+          "Implementing lazy loading for images",
+          "Adding more JavaScript animations",
+          "Disabling browser caching"
+        ],
+        "answer": 1,
+        "explanation": "Lazy loading defers image loading until needed, reducing initial load time."
+      },
+      {
+        "q": "During a code review, a teammate suggests refactoring a component to reduce duplication. Which principle does this align with?",
+        "options": [
+          "DRY (Don’t Repeat Yourself)",
+          "YAGNI (You Aren’t Gonna Need It)",
+          "KISS (Keep It Simple, Stupid)",
+          "SOLID"
+        ],
+        "answer": 0,
+        "explanation": "DRY encourages eliminating repeated code."
+      },
+      {
+        "q": "Allegion values rapid delivery of secure features. Which CI/CD practice most directly supports this goal?",
+        "options": [
+          "Manual deployment after weeks of testing",
+          "Automated security scans integrated into the pipeline",
+          "Deploying only during quarterly releases",
+          "Skipping unit tests to speed up builds"
+        ],
+        "answer": 1,
+        "explanation": "Automated security scans catch vulnerabilities early, enabling fast yet safe releases."
+      }
+    ]
+  },
+  "https://www.naukri.com/job-listings-software-engineer-nxtwave-disruptive-technologies-mumbai-all-areas-0-to-1-years-141226012685": {
+    "title": "Software Engineer",
+    "company": "Nxtwave Disruptive Technologies",
+    "updated_at": "2026-12-14T11:19:24Z",
+    "questions": [
+      {
+        "q": "Which JDBC method is used to execute a SELECT query that returns a ResultSet?",
+        "options": [
+          "executeUpdate()",
+          "executeQuery()",
+          "execute()",
+          "prepareCall()"
+        ],
+        "answer": 1,
+        "explanation": "executeQuery() runs SELECT statements and returns a ResultSet."
+      },
+      {
+        "q": "In Hibernate, which annotation is used to specify the primary key of an entity?",
+        "options": [
+          "@Column",
+          "@Id",
+          "@Entity",
+          "@Table"
+        ],
+        "answer": 1,
+        "explanation": "@Id marks the field as the primary key."
+      },
+      {
+        "q": "What is the default scope of a Spring Bean defined with @Component without any explicit scope annotation?",
+        "options": [
+          "prototype",
+          "request",
+          "session",
+          "singleton"
+        ],
+        "answer": 3,
+        "explanation": "The default scope for Spring components is singleton."
+      },
+      {
+        "q": "Which HTML tag is used to embed a JavaScript file in a web page?",
+        "options": [
+          "<script src=\"file.js\"></script>",
+          "<link href=\"file.js\" rel=\"script\">",
+          "<js src=\"file.js\"/>",
+          "<embed src=\"file.js\" type=\"text/javascript\">"
+        ],
+        "answer": 0,
+        "explanation": "The <script> tag with src attribute includes external JavaScript."
+      },
+      {
+        "q": "In CSS, which selector targets all <p> elements that are direct children of a <div>?",
+        "options": [
+          "div > p",
+          "div p",
+          ".div > p",
+          "#div > p"
+        ],
+        "answer": 0,
+        "explanation": "The child combinator (>) selects direct children."
+      },
+      {
+        "q": "Which of the following is the correct way to create a servlet that handles GET requests?",
+        "options": [
+          "public void doGet(HttpServletRequest req, HttpServletResponse res) {}",
+          "public void service(HttpServletRequest req, HttpServletResponse res) {}",
+          "public void handleGet(HttpServletRequest req, HttpServletResponse res) {}",
+          "public void process(HttpServletRequest req, HttpServletResponse res) {}"
+        ],
+        "answer": 0,
+        "explanation": "doGet() is the method invoked for HTTP GET requests."
+      },
+      {
+        "q": "What does the jQuery method .append() do?",
+        "options": [
+          "Removes selected elements",
+          "Adds content to the end of each selected element",
+          "Replaces the selected element",
+          "Inserts content before the selected element"
+        ],
+        "answer": 1,
+        "explanation": ".append() inserts HTML/content after the existing content of each matched element."
+      },
+      {
+        "q": "Which MySQL data type is most appropriate for storing a large text document?",
+        "options": [
+          "VARCHAR(255)",
+          "TEXT",
+          "BLOB",
+          "CHAR(500)"
+        ],
+        "answer": 1,
+        "explanation": "TEXT can store up to 65,535 characters, suitable for large text."
+      },
+      {
+        "q": "In a JSP page, which directive is used to import Java classes?",
+        "options": [
+          "<%@ page import=\"java.util.*\" %>",
+          "<%@ include file=\"...\" %>",
+          "<%@ taglib uri=\"...\" prefix=\"c\" %>",
+          "<%@ attribute name=\"...\" %>"
+        ],
+        "answer": 0,
+        "explanation": "The page directive with import attribute brings Java classes into scope."
+      },
+      {
+        "q": "What is the purpose of the @Transactional annotation in Spring?",
+        "options": [
+          "To enable caching",
+          "To define a bean scope",
+          "To manage database transaction boundaries",
+          "To configure security roles"
+        ],
+        "answer": 2,
+        "explanation": "@Transactional demarcates methods that should run within a database transaction."
+      },
+      {
+        "q": "If a client sends 120 requests per second to a service that can handle only 100 requests per second, what is the most likely immediate effect?",
+        "options": [
+          "The service will automatically scale up",
+          "Requests will be queued and latency will increase",
+          "All requests will be dropped",
+          "The service will become read‑only"
+        ],
+        "answer": 1,
+        "explanation": "Exceeding capacity causes queuing, leading to higher response times."
+      },
+      {
+        "q": "During code review, you notice a method that performs both input validation and database insertion. Which principle is being violated?",
+        "options": [
+          "Open/Closed Principle",
+          "Single Responsibility Principle",
+          "Liskov Substitution Principle",
+          "Interface Segregation Principle"
+        ],
+        "answer": 1,
+        "explanation": "Single Responsibility Principle states a class/method should have only one reason to change."
+      },
+      {
+        "q": "A teammate suggests using a static variable to share user session data across requests in a servlet. Why is this a bad idea?",
+        "options": [
+          "Static variables are thread‑unsafe and shared across all users",
+          "Static variables consume more memory",
+          "Static variables cannot be serialized",
+          "Static variables are deprecated in Java EE"
+        ],
+        "answer": 0,
+        "explanation": "Static variables are shared by all threads, leading to data leakage between user sessions."
+      },
+      {
+        "q": "Nxtwave wants to prioritize features that deliver the highest business value early. Which agile practice aligns best with this goal?",
+        "options": [
+          "Daily stand‑up meetings",
+          "Sprint retrospectives",
+          "Backlog grooming",
+          "Definition of Done"
+        ],
+        "answer": 2,
+        "explanation": "Backlog grooming (refinement) helps order items by business value for early delivery."
+      }
+    ]
+  },
+  "https://lnw.wd5.myworkdayjobs.com/en-us/lightwonderexternalcareers/job/pune-india/associate-front-end-engineer_r323377": {
+    "title": "Associate Front-end Engineer",
+    "company": "Light & Wonder",
+    "updated_at": "2026-12-14T11:19:24Z",
+    "questions": [
+      {
+        "q": "Which HTML5 element is used to embed a video player?",
+        "options": [
+          "<media>",
+          "<video>",
+          "<embed>",
+          "<source>"
+        ],
+        "answer": 1,
+        "explanation": "The <video> tag is the semantic element for embedding video content."
+      },
+      {
+        "q": "In CSS3, which property adds space inside an element's border?",
+        "options": [
+          "margin",
+          "padding",
+          "border-spacing",
+          "gap"
+        ],
+        "answer": 1,
+        "explanation": "Padding creates space between the content and the element's border."
+      },
+      {
+        "q": "What does the '===` operator do in JavaScript?",
+        "options": [
+          "Compares values after type coercion",
+          "Compares both value and type",
+          "Assigns a value",
+          "Performs bitwise XOR"
+        ],
+        "answer": 1,
+        "explanation": "=== checks for strict equality, requiring both value and type to match."
+      },
+      {
+        "q": "Which command initializes a new Git repository in the current directory?",
+        "options": [
+          "git start",
+          "git init",
+          "git create",
+          "git new"
+        ],
+        "answer": 1,
+        "explanation": "git init creates a new .git directory and starts version control."
+      },
+      {
+        "q": "In AngularJS, which directive is used for two-way data binding?",
+        "options": [
+          "ng-model",
+          "ng-bind",
+          "ng-controller",
+          "ng-app"
+        ],
+        "answer": 0,
+        "explanation": "ng-model binds input fields to scope variables both ways."
+      },
+      {
+        "q": "Which jQuery method is used to attach a click event handler to elements?",
+        "options": [
+          "onClick()",
+          "click()",
+          "bind('click')",
+          "addEventListener('click')"
+        ],
+        "answer": 1,
+        "explanation": "The click() method is a shortcut for attaching a click handler."
+      },
+      {
+        "q": "What is the primary purpose of Grunt in a front‑end workflow?",
+        "options": [
+          "Version control",
+          "Task automation",
+          "Database migration",
+          "Server rendering"
+        ],
+        "answer": 1,
+        "explanation": "Grunt automates repetitive tasks like minification, linting, and testing."
+      },
+      {
+        "q": "Which Node.js module is used to create an HTTP server?",
+        "options": [
+          "fs",
+          "http",
+          "url",
+          "net"
+        ],
+        "answer": 1,
+        "explanation": "The http module provides methods to create and manage HTTP servers."
+      },
+      {
+        "q": "In Java, which keyword is used to inherit from a superclass?",
+        "options": [
+          "implements",
+          "extends",
+          "inherits",
+          "super"
+        ],
+        "answer": 1,
+        "explanation": "The extends keyword establishes an inheritance relationship."
+      },
+      {
+        "q": "Which C++ feature allows a function to have different implementations based on argument types?",
+        "options": [
+          "Encapsulation",
+          "Overloading",
+          "Polymorphism",
+          "Abstraction"
+        ],
+        "answer": 1,
+        "explanation": "Function overloading lets multiple functions share a name with different signatures."
+      },
+      {
+        "q": "Light & Wonder wants a responsive game lobby page that loads under 2 seconds on 3G. Which front‑end optimization should be prioritized?",
+        "options": [
+          "Use inline CSS for all styles",
+          "Load all JavaScript libraries synchronously",
+          "Implement lazy loading for images and defer non‑critical scripts",
+          "Serve high‑resolution images to all devices"
+        ],
+        "answer": 2,
+        "explanation": "Lazy loading and deferring scripts reduce initial payload, improving load time on slow networks."
+      },
+      {
+        "q": "A teammate suggests using a single large CSS file for the entire site. What is a drawback of this approach for Light & Wonder's multi‑game platform?",
+        "options": [
+          "Simplifies caching",
+          "Reduces HTTP requests",
+          "Increases unused CSS per page, hurting performance",
+          "Ensures consistent styling across games"
+        ],
+        "answer": 2,
+        "explanation": "A monolithic CSS file may contain many unused rules, increasing download size and slowing pages."
+      },
+      {
+        "q": "During a code review, you notice a JavaScript function that mutates its input array. Which principle does this violate?",
+        "options": [
+          "DRY",
+          "KISS",
+          "Immutability",
+          "YAGNI"
+        ],
+        "answer": 2,
+        "explanation": "Mutating inputs breaks immutability, making code harder to reason about."
+      },
+      {
+        "q": "Light & Wonder plans to integrate a new slot‑machine feature that requires real‑time updates. Which technology combination best supports this requirement?",
+        "options": [
+          "AngularJS + jQuery",
+          "NodeJS + WebSockets",
+          "Java + Grunt",
+          "Python + CSS3"
+        ],
+        "answer": 1,
+        "explanation": "NodeJS with WebSockets enables low‑latency, bidirectional communication for real‑time updates."
+      }
+    ]
+  },
+  "https://www.linkedin.com/jobs/view/4501347601/": {
+    "title": "Junior Java Backend Software Engineer",
+    "company": "Uplers",
+    "updated_at": "2026-12-14T11:19:24Z",
+    "questions": [
+      {
+        "q": "Which annotation is used to mark the main class of a Spring Boot application?",
+        "options": [
+          "@Component",
+          "@SpringBootApplication",
+          "@EnableAutoConfiguration",
+          "@Configuration"
+        ],
+        "answer": 1,
+        "explanation": "@SpringBootApplication combines @Configuration, @EnableAutoConfiguration, and @ComponentScan."
+      },
+      {
+        "q": "In Maven, which lifecycle phase is responsible for compiling the source code?",
+        "options": [
+          "package",
+          "compile",
+          "test",
+          "install"
+        ],
+        "answer": 1,
+        "explanation": "The compile phase compiles the main source code."
+      },
+      {
+        "q": "Which of the following is the correct JDBC URL format for connecting to an Oracle database?",
+        "options": [
+          "jdbc:oracle:thin:@//host:port/service_name",
+          "jdbc:oracle://host:port/service_name",
+          "jdbc:oracle:thin:host:port:service_name",
+          "jdbc:oracle:thin:@host:port:SID"
+        ],
+        "answer": 0,
+        "explanation": "The thin driver URL uses the //host:port/service_name syntax."
+      },
+      {
+        "q": "What does the @RestController annotation combine in Spring MVC?",
+        "options": [
+          "@Controller and @ResponseBody",
+          "@Service and @ResponseBody",
+          "@Component and @ResponseBody",
+          "@Controller and @RequestMapping"
+        ],
+        "answer": 0,
+        "explanation": "@RestController is a shortcut for @Controller + @ResponseBody."
+      },
+      {
+        "q": "Which SQL statement is used to retrieve data from a table?",
+        "options": [
+          "INSERT",
+          "UPDATE",
+          "SELECT",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "SELECT queries are used to fetch rows from a table."
+      },
+      {
+        "q": "In Git, which command stages all modified and deleted files for the next commit?",
+        "options": [
+          "git commit -a",
+          "git add .",
+          "git push",
+          "git stage"
+        ],
+        "answer": 1,
+        "explanation": "git add . adds all changes in the working directory to the index."
+      },
+      {
+        "q": "Which Maven scope ensures a dependency is available at compile time but not packaged in the final artifact?",
+        "options": [
+          "provided",
+          "runtime",
+          "test",
+          "system"
+        ],
+        "answer": 0,
+        "explanation": "provided scope is used for dependencies supplied by the runtime environment."
+      },
+      {
+        "q": "What is the default port on which Apache Tomcat runs?",
+        "options": [
+          "8080",
+          "80",
+          "8443",
+          "8009"
+        ],
+        "answer": 0,
+        "explanation": "Tomcat's default HTTP connector listens on port 8080."
+      },
+      {
+        "q": "Which PL/SQL construct is used to handle exceptions?",
+        "options": [
+          "TRY...CATCH",
+          "EXCEPTION WHEN",
+          "CATCH",
+          "ERROR HANDLER"
+        ],
+        "answer": 1,
+        "explanation": "PL/SQL uses EXCEPTION WHEN blocks to catch and handle errors."
+      },
+      {
+        "q": "In a RESTful API, which HTTP method is conventionally used to update a resource partially?",
+        "options": [
+          "PUT",
+          "POST",
+          "PATCH",
+          "DELETE"
+        ],
+        "answer": 2,
+        "explanation": "PATCH is intended for partial updates of a resource."
+      },
+      {
+        "q": "Uplers wants to reduce the average response time of its API endpoints by 20%. Which metric should the team monitor first?",
+        "options": [
+          "CPU utilization",
+          "Database connection pool size",
+          "Average latency per request",
+          "Number of deployed servers"
+        ],
+        "answer": 2,
+        "explanation": "Average latency directly reflects API response time."
+      },
+      {
+        "q": "A junior developer suggests using a single large SQL query instead of multiple smaller ones for readability. What is a potential downside?",
+        "options": [
+          "Improved maintainability",
+          "Better indexing",
+          "Higher memory consumption and slower execution",
+          "Easier debugging"
+        ],
+        "answer": 2,
+        "explanation": "Very large queries can consume more memory and may perform worse than optimized smaller queries."
+      },
+      {
+        "q": "During code review, you notice a method that catches a generic Exception and only logs it. What is the best improvement?",
+        "options": [
+          "Remove the try‑catch block entirely",
+          "Catch specific exception types and handle them appropriately",
+          "Replace logging with System.out.println",
+          "Convert the method to a static utility"
+        ],
+        "answer": 1,
+        "explanation": "Catching specific exceptions allows proper handling and avoids swallowing unexpected errors."
+      },
+      {
+        "q": "If a new feature requires storing hierarchical data (e.g., categories and sub‑categories) in Oracle, which design is most appropriate?",
+        "options": [
+          "Create separate tables for each level",
+          "Use a single table with a self‑referencing foreign key",
+          "Store the hierarchy as a JSON string",
+          "Use a NoSQL database instead"
+        ],
+        "answer": 1,
+        "explanation": "A self‑referencing foreign key (adjacency list) is a common relational approach for hierarchies."
+      }
+    ]
   }
 }
