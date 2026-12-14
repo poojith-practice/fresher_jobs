@@ -3489,5 +3489,177 @@
         "explanation": "WinForms controls must be accessed on the UI thread via Invoke/BeginInvoke."
       }
     ]
+  },
+  "https://www.linkedin.com/jobs/view/4484852650": {
+    "title": "Associate Engineer - WLAN Firmware",
+    "company": "Qualcomm",
+    "updated_at": "2026-12-14T07:19:42Z",
+    "questions": [
+      {
+        "q": "Which modulation scheme is introduced with Wi‑Fi 6 (802.11ax) to improve spectral efficiency?",
+        "options": [
+          "BPSK",
+          "QPSK",
+          "16‑QAM",
+          "1024‑QAM"
+        ],
+        "answer": 3,
+        "explanation": "Wi‑Fi 6 adds 1024‑QAM for higher data rates."
+      },
+      {
+        "q": "In an embedded RTOS, which API is typically used to create a new thread?",
+        "options": [
+          "malloc()",
+          "pthread_create()",
+          "xTaskCreate()",
+          "fork()"
+        ],
+        "answer": 2,
+        "explanation": "xTaskCreate() is the FreeRTOS function for creating tasks."
+      },
+      {
+        "q": "What is the primary purpose of a JTAG interface in firmware development?",
+        "options": [
+          "High‑speed data transfer",
+          "Power management",
+          "Debugging and programming of the device",
+          "Wireless communication"
+        ],
+        "answer": 2,
+        "explanation": "JTAG provides low‑level debugging and programming capabilities."
+      },
+      {
+        "q": "Which Linux kernel subsystem handles network packet filtering and NAT?",
+        "options": [
+          "VFS",
+          "Netfilter",
+          "Scheduler",
+          "KVM"
+        ],
+        "answer": 1,
+        "explanation": "Netfilter implements iptables, NAT, and packet filtering."
+      },
+      {
+        "q": "In C++, what does the keyword 'volatile' indicate about a variable?",
+        "options": [
+          "It cannot be changed after initialization",
+          "It may be modified by hardware or another thread",
+          "It is stored in read‑only memory",
+          "It is a constant expression"
+        ],
+        "answer": 1,
+        "explanation": "volatile tells the compiler the variable can change unexpectedly."
+      },
+      {
+        "q": "Which IEEE 802.11 amendment introduces OFDMA for uplink and downlink?",
+        "options": [
+          "802.11ac",
+          "802.11ad",
+          "802.11ax",
+          "802.11n"
+        ],
+        "answer": 2,
+        "explanation": "802.11ax (Wi‑Fi 6) adds OFDMA for both directions."
+      },
+      {
+        "q": "When using a logic analyzer, what does the term 'sample depth' refer to?",
+        "options": [
+          "Maximum frequency it can capture",
+          "Number of channels",
+          "Amount of time‑ordered data it can store",
+          "Voltage resolution"
+        ],
+        "answer": 2,
+        "explanation": "Sample depth is the total number of samples the analyzer can retain."
+      },
+      {
+        "q": "In Python, which statement correctly opens a file for binary reading?",
+        "options": [
+          "open('file.bin', 'r')",
+          "open('file.bin', 'rb')",
+          "open('file.bin', 'w')",
+          "open('file.bin', 'rw')"
+        ],
+        "answer": 1,
+        "explanation": "'rb' opens a file in binary read mode."
+      },
+      {
+        "q": "What is the maximum theoretical data rate of a single 160 MHz channel in Wi‑Fi 7 (802.11be) using 4096‑QAM and 4× spatial streams?",
+        "options": [
+          "5.4 Gbps",
+          "9.6 Gbps",
+          "13.2 Gbps",
+          "20.8 Gbps"
+        ],
+        "answer": 2,
+        "explanation": "160 MHz × 4 streams × 4096‑QAM yields about 13.2 Gbps."
+      },
+      {
+        "q": "Which of the following is a common cause of a 'watchdog timeout' in embedded firmware?",
+        "options": [
+          "Insufficient RAM",
+          "Infinite loop blocking the watchdog feed",
+          "High CPU clock speed",
+          "Using volatile variables"
+        ],
+        "answer": 1,
+        "explanation": "If the firmware doesn't reset the watchdog, a timeout occurs."
+      },
+      {
+        "q": "A Qualcomm engineer needs to decide between two design options: Option A reduces power consumption by 15% but adds 2 ms latency; Option B keeps latency unchanged but increases power by 10%. Which factor should be prioritized for a battery‑operated IoT device?",
+        "options": [
+          "Option A, because power savings dominate",
+          "Option B, because latency is critical for real‑time",
+          "Both equally, choose randomly",
+          "Neither, redesign is needed"
+        ],
+        "answer": 0,
+        "explanation": "For battery‑operated IoT, extending battery life is usually more important than a small latency increase."
+      },
+      {
+        "q": "During a code review, a junior developer uses a global variable to share state between ISR and main code without any protection. What is the most appropriate recommendation?",
+        "options": [
+          "Leave it as is; globals are fine in embedded code",
+          "Wrap the variable access with a mutex",
+          "Make the variable volatile and disable interrupts when accessing it",
+          "Convert the code to use Python instead"
+        ],
+        "answer": 2,
+        "explanation": "Marking the variable volatile and protecting access with interrupt disable ensures data integrity."
+      },
+      {
+        "q": "If a Wi‑Fi firmware module must support both 2.4 GHz and 5 GHz bands, which IEEE 802.11 feature simplifies channel selection?",
+        "options": [
+          "MIMO",
+          "DFS",
+          "Band Steering",
+          "Beamforming"
+        ],
+        "answer": 2,
+        "explanation": "Band Steering directs clients to the optimal band automatically."
+      },
+      {
+        "q": "A logic analyzer captures a signal with a rise time of 2 ns, but the analyzer’s bandwidth is only 100 MHz. What is the likely result?",
+        "options": [
+          "Accurate capture of the rise time",
+          "Aliasing of the signal",
+          "Distorted waveform with slower apparent rise time",
+          "No effect; bandwidth is irrelevant"
+        ],
+        "answer": 2,
+        "explanation": "Insufficient bandwidth causes the captured rise time to appear slower than actual."
+      },
+      {
+        "q": "Which C language construct is best suited for implementing a state machine in firmware?",
+        "options": [
+          "Recursive function",
+          "Switch‑case inside an infinite loop",
+          "Global variables only",
+          "Dynamic memory allocation"
+        ],
+        "answer": 1,
+        "explanation": "A switch‑case within a loop cleanly maps states to actions."
+      }
+    ]
   }
 }
