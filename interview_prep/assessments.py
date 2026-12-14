@@ -23,10 +23,12 @@ Generate a crisp, practical skill assessment of EXACTLY 14 multiple-choice quest
 
 Rules:
 1. Mix technical concepts from the listed skills/role (10 questions) with company-relevant logical/analytical/scenario MCQs (4 questions).
-2. Difficulty: Fresher / Entry-Level (0-1 yr), clear and unambiguous, 4 options per question.
-3. Return ONLY valid JSON (no markdown fences, no commentary) as an array of 12 to 15 objects with this exact schema:
+2. Tag every question with a short canonical "topic" (e.g. "Python", "SQL", "Java", "AWS", "Cloud Computing", "Power BI", "Excel", "React", "JavaScript", "Cybersecurity", "Data Analytics", "DSA", "Aptitude & Logic").
+3. Difficulty: Fresher / Entry-Level (0-1 yr), clear and unambiguous, 4 options per question.
+4. Return ONLY valid JSON (no markdown fences, no commentary) as an array of 12 to 15 objects with this exact schema:
 [
   {{
+    "topic": "Python",
     "q": "Question text?",
     "options": ["Option A", "Option B", "Option C", "Option D"],
     "answer": 0,
@@ -63,6 +65,7 @@ def _parse_mcq_json(raw_text: str) -> List[Dict[str, Any]]:
         opts = item.get("options")
         ans = item.get("answer")
         exp = str(item.get("explanation") or "").strip()
+        topic = str(item.get("topic") or "").strip()
         if not q or not isinstance(opts, list) or len(opts) != 4:
             continue
         clean_opts = [str(o).strip() for o in opts]
@@ -70,12 +73,15 @@ def _parse_mcq_json(raw_text: str) -> List[Dict[str, Any]]:
             continue
         if not isinstance(ans, int) or ans not in (0, 1, 2, 3):
             continue
-        valid.append({
+        entry = {
             "q": q,
             "options": clean_opts,
             "answer": ans,
             "explanation": exp,
-        })
+        }
+        if topic:
+            entry["topic"] = topic
+        valid.append(entry)
     return valid[:15]
 
 

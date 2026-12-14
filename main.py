@@ -503,6 +503,11 @@ def main():
         except Exception as exc:
             print(f"[!] Assessment generation encountered an error: {exc}")
         try:
+            from interview_prep.question_bank_sync import sync_question_bank
+            sync_question_bank()
+        except Exception as exc:
+            print(f"[!] Question bank sync encountered an error: {exc}")
+        try:
             new_url_set = {
                 str(j.get("apply_url") or j.get("job_url_direct") or j.get("job_url") or "").strip()
                 for j in newly_synced_jobs

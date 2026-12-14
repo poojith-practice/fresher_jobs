@@ -65,6 +65,7 @@ jobs:
       GOOGLE_SPREADSHEET_ID: ${{ secrets.GOOGLE_SPREADSHEET_ID }}
       GOOGLE_SPREADSHEET_ID_2: ${{ secrets.GOOGLE_SPREADSHEET_ID_2 || '1ryl5GtmHKgahxlqJxyufONoNVot62KpjzOkfOHrixY8' }}
       GOOGLE_SPREADSHEET_ID_3: ${{ secrets.GOOGLE_SPREADSHEET_ID_3 || '1IBCiTIkwGt351_Wl69vwylqKySIpNxCiDdr808VmRok' }}
+      QUESTION_BANK_SHEET_ID: ${{ secrets.QUESTION_BANK_SHEET_ID || '1vorhN7QsDVYRjDGTO95IGXgNuxc3eCweUj7xBQRe60g' }}
       GOOGLE_SERVICE_ACCOUNT_FILE: credentials.json
       GOOGLE_JOBS_WORKSHEET: Sheet1
       # LLM API Keys passed from GitHub Secrets (Rotating multi-key pool: OpenRouter primary, Groq fallback)
